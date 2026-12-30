@@ -470,6 +470,161 @@ body.aside-off #splitter { display: none; }
 .doc-badge.ppt { background: #fef7e0; color: #8a4b08; }
 .doc-badge.xls { background: #e6f4ea; color: #137333; }
 .doc-badge.web { background: #ede9fe; color: #5b21b6; }
+.doc-badge.aud { background: #e0f2f1; color: #00695c; }
+.cat-chip.minutes-chip { background: #e0f2f1; color: #00695c; font-weight: 600; }
+.cat-chip.minutes-chip:hover { background: #b2dfdb; }
+
+/* ===== Audio Import & Meeting Minutes ===== */
+.cfg-details {
+  margin: 4px 0 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  padding: 2px 14px;
+}
+.cfg-details[open] { padding-bottom: 12px; }
+.cfg-details summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.cfg-details summary::-webkit-details-marker { display: none; }
+.cfg-details summary::after {
+  content: "▸";
+  font-size: 11px;
+  color: var(--ink-muted);
+  transition: transform 150ms ease;
+}
+.cfg-details[open] summary::after { transform: rotate(90deg); }
+.cfg-details .cfg-sum-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-left: auto;
+  margin-right: 8px;
+}
+.audio-file-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--card-border);
+  margin-bottom: 14px;
+}
+.audio-file-meta { flex: 1; min-width: 0; }
+.audio-file-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  word-break: break-word;
+  line-height: 1.35;
+}
+.audio-file-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.audio-route-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  background: #e0f2f1;
+  color: #00695c;
+}
+.audio-route-pill.warn { background: var(--warn-bg); color: var(--warn); }
+.audio-prog-wrap {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--card-border);
+}
+.audio-prog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.audio-prog-pct {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  flex: none;
+}
+.audio-prog-track {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-tonal);
+  overflow: hidden;
+}
+.audio-prog-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: width 220ms ease;
+}
+.audio-prog-sub {
+  margin-top: 7px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  line-height: 1.4;
+}
+.audio-inline-warn {
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 12.5px;
+  line-height: 1.45;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.audio-inline-err {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--err-bg);
+  color: var(--err);
+  font-size: 12.5px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.audio-queue-note {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
 .doc-meta { flex: 1; min-width: 0; }
 .doc-name { font-size: 13.5px; font-weight: 500; color: var(--ink); line-height: 1.35; word-break: break-word; }
 .doc-sub {
@@ -1533,7 +1688,7 @@ dialog::backdrop {
     <div class="sources-body">
       <div class="source-pill-row">
         <label class="btn btn-soft" for="filePick">+ Files</label>
-        <input type="file" id="filePick" multiple accept=".txt,.md,.csv,.tsv,.json,.log,.html,.htm,.pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls" hidden>
+        <input type="file" id="filePick" multiple accept=".txt,.md,.csv,.tsv,.json,.log,.html,.htm,.pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.m4a,.mp3,.wav,.aac,.mp4,.ogg,.webm,.flac" hidden>
         <button type="button" class="btn btn-tonal" id="btnPaste">Paste</button>
         <button type="button" class="btn btn-tonal" id="btnUrl">URL</button>
         <button type="button" class="btn btn-tonal" id="btnNewCat">+ Folder</button>
@@ -1544,7 +1699,7 @@ dialog::backdrop {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         </div>
         <p>Drop documents here</p>
-        <div class="formats">PDF · DOCX · PPTX · XLSX · CSV · TXT · MD · HTML</div>
+        <div class="formats">PDF · DOCX · PPTX · XLSX · CSV · TXT · MD · HTML · M4A · MP3 · WAV</div>
       </div>
 
       <div class="select-all-row">
@@ -1701,6 +1856,49 @@ dialog::backdrop {
           <input type="checkbox" id="cStream"> Stream responses word-by-word
         </label>
       </div>
+      <details class="cfg-details" id="asrDetails">
+        <summary>
+          <span>Audio Transcription (.m4a)</span>
+          <span class="cfg-sum-sub" id="asrSumSub">Auto</span>
+        </summary>
+        <div class="hint" style="margin-bottom:10px;font-size:12px;color:var(--ink-muted);line-height:1.45;">
+          Leave URL and Key blank to reuse your main API settings above. On DeepSeek (<code>api.deepseek.com</code>), audio is automatically converted in-browser to 16 kHz mono WAV segments (&le;112&nbsp;s, &lt;8&nbsp;MiB) and sent to <code>/v1/tools/asr</code>.
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="cAsrMode">ASR Protocol</label>
+            <select id="cAsrMode">
+              <option value="auto">Auto-detect (Recommended)</option>
+              <option value="deepseek">DeepSeek (/v1/tools/asr)</option>
+              <option value="openai">OpenAI-compatible (/v1/audio/transcriptions)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cAsrBase">ASR Base URL (optional)</label>
+            <input id="cAsrBase" type="text" placeholder="Blank = reuse API Base URL">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cAsrKey">ASR API Key (optional)</label>
+          <div class="key-row">
+            <input id="cAsrKey" type="password" placeholder="Blank = reuse API Key">
+            <button type="button" class="btn btn-tonal btn-sm" id="btnToggleAsrKey">Show</button>
+          </div>
+          <div class="hint">Stored only in this browser's <code>localStorage</code> and never exported in JSON backups.</div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="cAsrModel">ASR Model (OpenAI-compat only)</label>
+            <input id="cAsrModel" type="text" placeholder="e.g. gpt-transcribe or whisper-large-v3-turbo">
+            <div class="hint">Ignored for DeepSeek (no model param).</div>
+          </div>
+          <div class="field">
+            <label for="cAsrLang">Language Hint (OpenAI-compat only)</label>
+            <input id="cAsrLang" type="text" placeholder="Blank = auto (e.g. zh, en)">
+            <div class="hint">ISO-639-1 code. Ignored for DeepSeek (auto-detected).</div>
+          </div>
+        </div>
+      </details>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <button type="button" class="btn btn-soft" id="btnTest">Test connection</button>
         <span id="testMsg" style="font-size:13px;color:var(--ink-2);"></span>
@@ -1816,7 +2014,11 @@ dialog::backdrop {
       </div>
       <div class="help-item">
         <h4>Supported Formats &amp; Scanned PDFs</h4>
-        <p><code>.txt</code>, <code>.md</code>, <code>.csv</code>, <code>.tsv</code>, <code>.html</code>, <code>.docx</code>, and <code>.pptx</code> (including speaker notes) parse locally offline. <code>.pdf</code> and <code>.xlsx/.xls</code> lazily load PDF.js and SheetJS from jsDelivr on first use. Legacy <code>.doc/.ppt</code> files must be re-saved as modern formats. Image-only scanned PDFs require OCR before importing.</p>
+        <p><code>.txt</code>, <code>.md</code>, <code>.csv</code>, <code>.tsv</code>, <code>.html</code>, <code>.docx</code>, and <code>.pptx</code> (including speaker notes) parse locally offline. <code>.pdf</code> and <code>.xlsx/.xls</code> lazily load PDF.js and SheetJS from jsDelivr on first use. Audio files (<code>.m4a</code>, <code>.mp3</code>, <code>.wav</code>, <code>.aac</code>, <code>.mp4</code>, <code>.ogg</code>, <code>.webm</code>, <code>.flac</code>) are decoded locally and transcribed via your configured API. Legacy <code>.doc/.ppt</code> files must be re-saved as modern formats. Image-only scanned PDFs require OCR before importing.</p>
+      </div>
+      <div class="help-item">
+        <h4>Audio (.m4a) &amp; Meeting Minutes</h4>
+        <p>Drop an <code>.m4a</code> recording to transcribe it into a timestamped <strong>AUD</strong> source (<code>[MM:SS - MM:SS]</code>) and optionally generate structured meeting minutes with an action-items table directly in Chat. With DeepSeek (default), audio is converted in-browser to 16&nbsp;kHz mono 16-bit PCM WAV segments (&le;112&nbsp;s, &lt;8&nbsp;MiB) split at quiet pauses and sent to <code>/v1/tools/asr</code> (billed per second; language is auto-detected). You can also configure an OpenAI-compatible endpoint (e.g., OpenAI <code>gpt-transcribe</code> or Groq <code>whisper-large-v3-turbo</code>) under <strong>Settings &rsaquo; Audio Transcription (.m4a)</strong>. Note: very long recordings (60+ min) decoded in-browser use significant RAM; prefer desktop Chrome, Edge, or Safari for hour-plus meetings. Auto-transcripts may mishear names or numbers — verify flagged items against the recording.</p>
       </div>
       <div class="help-item">
         <h4>Hybrid BM25 Search vs. Vectors</h4>
@@ -1840,6 +2042,112 @@ dialog::backdrop {
       </div>
     </div>
     <div class="dlg-f"><button type="button" class="btn btn-soft" onclick="this.closest('dialog').close()">Done</button></div>
+  </div>
+</dialog>
+
+<dialog id="dlgAudio">
+  <div class="dlg-wrap">
+    <div class="dlg-h">
+      <span id="audHeading">Import Audio &amp; Meeting Minutes</span>
+      <button type="button" class="btn btn-icon btn-text" id="audCloseX" aria-label="Close">×</button>
+    </div>
+    <div class="dlg-b">
+      <div class="audio-queue-note" id="audQueueNote" hidden></div>
+      <div class="audio-file-card">
+        <span class="doc-badge aud">AUD</span>
+        <div class="audio-file-meta">
+          <div class="audio-file-name" id="audFileName">recording.m4a</div>
+          <div class="audio-file-sub">
+            <span id="audFileSize">0 MB</span>
+            <span id="audDuration"></span>
+            <span class="audio-route-pill" id="audRoutePill">DeepSeek ASR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="audio-inline-warn" id="audWarnBox" hidden>
+        <span id="audWarnText"></span>
+        <button type="button" class="btn btn-tonal btn-sm" id="audOpenCfg" hidden style="flex:none;min-height:28px;padding:0 10px;">Settings</button>
+      </div>
+
+      <div class="field">
+        <label class="toggle-pill" style="display:inline-flex;">
+          <input type="checkbox" id="audAutoMin" checked> Generate meeting minutes automatically after transcription
+        </label>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="audMinLang">Minutes language</label>
+          <select id="audMinLang">
+            <option value="match">Match recording</option>
+            <option value="en">English</option>
+            <option value="zh-TW">Traditional Chinese (繁體中文)</option>
+            <option value="zh-CN">Simplified Chinese (简体中文)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="audCat">Folder (optional)</label>
+          <select id="audCat"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="audHint">Context / terminology hint (optional)</label>
+        <input id="audHint" type="text" placeholder="e.g. Attendees, project names, ticker codes, agenda topics">
+        <div class="hint">Passed to the meeting-minutes prompt (and to OpenAI-compatible ASR when configured) to improve proper-noun spelling.</div>
+      </div>
+
+      <div class="audio-prog-wrap" id="audProgWrap" hidden>
+        <div class="audio-prog-head">
+          <span id="audProgText">Preparing audio…</span>
+          <span class="audio-prog-pct" id="audProgPct">0%</span>
+        </div>
+        <div class="audio-prog-track"><div class="audio-prog-fill" id="audProgFill"></div></div>
+        <div class="audio-prog-sub" id="audProgSub"></div>
+      </div>
+
+      <div class="audio-inline-err" id="audErrBox" hidden></div>
+    </div>
+    <div class="dlg-f">
+      <button type="button" class="btn btn-text" id="audCancel">Cancel</button>
+      <button type="button" class="btn btn-pri" id="audStart">Transcribe &amp; Generate Minutes</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlgMinutes">
+  <div class="dlg-wrap">
+    <div class="dlg-h">
+      <span>Generate Meeting Minutes</span>
+      <button type="button" class="btn btn-icon btn-text" onclick="this.closest('dialog').close()" aria-label="Close">×</button>
+    </div>
+    <div class="dlg-b">
+      <div class="audio-file-card">
+        <span class="doc-badge aud">AUD</span>
+        <div class="audio-file-meta">
+          <div class="audio-file-name" id="minDocName"></div>
+          <div class="audio-file-sub" id="minDocMeta"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="minLang">Minutes language</label>
+        <select id="minLang">
+          <option value="match">Match recording</option>
+          <option value="en">English</option>
+          <option value="zh-TW">Traditional Chinese (繁體中文)</option>
+          <option value="zh-CN">Simplified Chinese (简体中文)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="minHint">Context / terminology hint (optional)</label>
+        <input id="minHint" type="text" placeholder="e.g. Attendee names, project terms, agenda items">
+      </div>
+    </div>
+    <div class="dlg-f">
+      <button type="button" class="btn btn-text" onclick="this.closest('dialog').close()">Cancel</button>
+      <button type="button" class="btn btn-pri" id="minGo">Generate in Chat</button>
+    </div>
   </div>
 </dialog>
 
@@ -1874,7 +2182,12 @@ const DEF = {
   readcap: 400000,
   onlysite: "",
   temp: 0.2,
-  stream: true
+  stream: true,
+  asrMode: "auto",
+  asrBase: "",
+  asrKey: "",
+  asrModel: "",
+  asrLang: ""
 };
 const cfg = Object.assign({}, DEF, (() => {
   try { return JSON.parse(localStorage.getItem("cfg") || "{}"); } catch (e) { return {}; }
@@ -2038,10 +2351,10 @@ function chunkText(text, size, overlap) {
   overlap = Math.min(overlap | 0, Math.floor(size / 3));
   const clean = String(text).replace(/\r\n/g, "\n").trim();
   const marks = [];
-  const re = /\[Page\s+(\d+)\]|〔第\s*(\d+)\s*[页頁]〕/g;
+  const re = /\[Page\s+(\d+)\]|〔第\s*(\d+)\s*[页頁]〕|\[(\d{1,2}:\d{2}(?::\d{2})?\s*-\s*\d{1,2}:\d{2}(?::\d{2})?)\](?=\s*(?:\n|$))/g;
   let mk;
   while ((mk = re.exec(clean))) {
-    marks.push({ at: mk.index, page: "Page " + (mk[1] || mk[2]) });
+    marks.push({ at: mk.index, page: mk[3] ? mk[3].replace(/\s*-\s*/, " - ") : ("Page " + (mk[1] || mk[2])) });
   }
   const segs = [];
   if (!marks.length) segs.push({ page: null, text: clean });
@@ -2296,11 +2609,13 @@ async function fileToText(file) {
 function docBadgeInfo(doc) {
   const n = (doc.name || "").toLowerCase();
   if (doc.kind === "web" || /^https?:\/\//i.test(n)) return { cls: "web", label: "WEB" };
+  if (doc.kind === "audio") return { cls: "aud", label: "AUD" };
   const ext = n.split(".").pop();
   if (ext === "pdf") return { cls: "pdf", label: "PDF" };
   if (ext === "docx" || ext === "doc") return { cls: "doc", label: "DOC" };
   if (ext === "pptx" || ext === "ppt") return { cls: "ppt", label: "PPT" };
   if (ext === "xlsx" || ext === "xls" || ext === "csv" || ext === "tsv") return { cls: "xls", label: "XLS" };
+  if (["m4a", "mp3", "wav", "aac", "mp4", "ogg", "webm", "flac"].includes(ext)) return { cls: "aud", label: "AUD" };
   return { cls: "", label: "TXT" };
 }
 
@@ -2508,8 +2823,10 @@ function renderDocs() {
           '<span class="doc-badge ' + bi.cls + '">' + bi.label + '</span>' +
           '<div class="doc-meta">' +
           '<div class="doc-name">' + esc(d.name) + '</div>' +
-          '<div class="doc-sub">' + d.chunks.length + ' chunks · ' + d.size.toLocaleString() + ' chars' +
-          '<button type="button" class="cat-chip" data-cat-set="' + esc(d.id) + '" title="Move to folder">' + esc(d.cat || "Uncategorized") + '</button></div>' +
+          '<div class="doc-sub">' + (d.durationLabel ? esc(d.durationLabel) + ' · ' : '') + d.chunks.length + ' chunks · ' + d.size.toLocaleString() + ' chars' +
+          '<button type="button" class="cat-chip" data-cat-set="' + esc(d.id) + '" title="Move to folder">' + esc(d.cat || "Uncategorized") + '</button>' +
+          (d.kind === "audio" ? '<button type="button" class="cat-chip minutes-chip" data-minutes-id="' + esc(d.id) + '" title="Generate meeting minutes in Chat">Minutes</button>' : '') +
+          '</div>' +
           '</div>' +
           '<button type="button" class="doc-del" data-del="' + esc(d.id) + '" title="Delete source" aria-label="Delete source">' +
           '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>' +
@@ -2862,6 +3179,63 @@ const SYS_SITE = SYS + "\n6. Use ONLY the web excerpts in <sources> (restricted 
 
 const DIGEST = "Compress the sources above into a factual bullet list: preserve exact numbers, percentages, dates, names, and entities. Cite [n] on each line. Keep under 800 words.";
 
+const MINUTES_SYS =
+  "You are an executive assistant producing rigorous, accurate meeting minutes from a timestamped audio transcript.\n" +
+  "Rules:\n" +
+  "1. Rely ONLY on the provided <sources> transcript. Never invent attendees, decisions, numbers, owners, or deadlines.\n" +
+  "2. Preserve exact numbers, currencies, percentages, dates, ticker codes, and proper nouns.\n" +
+  "3. Cite every major discussion point, decision, and action item with its timestamp range (e.g. [03:20 - 05:05]) and source citation [n] when available.\n" +
+  "4. If an owner or due date was not stated, write \"TBD\" (never guess).\n" +
+  "5. Auto-transcription can contain minor homophone errors or missing speaker labels; flag uncertain names, terms, or figures explicitly under \"Unclear / Verification Needed\" instead of guessing.\n" +
+  "6. Format cleanly with headings, concise bullets, and a proper Markdown table for Action Items.";
+
+const MINUTES_DIGEST = "Compress the meeting transcript excerpts above into a chronological factual bullet list: preserve every [MM:SS - MM:SS] timestamp range, exact number, currency, percentage, date, name, decision, proposal, and action item (with owner/deadline if stated). Cite [n] on each line. Keep under 900 words.";
+
+function minutesLangInstruction(lang) {
+  if (lang === "en") return "Output language: Write all meeting minutes in clear, concise English.";
+  if (lang === "zh-TW") return "Output language: 以繁體中文（香港書面語）撰寫完整會議紀錄；專有名詞及英文術語可保留原文。";
+  if (lang === "zh-CN") return "Output language: 以简体中文撰写完整会议纪要；专有名词及英文术语可保留原文。";
+  return "Output language: Match the primary language spoken in the transcript (for mixed Chinese/English meetings, write naturally in Traditional Chinese and/or English as spoken).";
+}
+
+function buildMinutesInstr(doc, opts) {
+  const o = opts || {};
+  const lines = [
+    "Generate structured meeting minutes from the transcript of \"" + (doc.name || "Audio recording") + "\"" + (doc.durationLabel ? " (duration " + doc.durationLabel + ")" : "") + ".",
+    minutesLangInstruction(o.lang || "match")
+  ];
+  if (o.hint && o.hint.trim()) {
+    lines.push("Context / terminology hint from user (use only to aid accurate spelling of names/terms actually discussed; do not fabricate items not in the transcript): " + o.hint.trim());
+  }
+  lines.push(
+    "",
+    "Include these sections in order:",
+    "## Meeting Overview",
+    "- Topic / purpose (inferred strictly from transcript), recording filename, duration, and participants explicitly named or mentioned (otherwise write \"Not identified\").",
+    "",
+    "## Executive Summary",
+    "- 3 to 5 crisp bullet points covering the core takeaways and outcomes.",
+    "",
+    "## Key Discussion Points",
+    "- Group by topic with concise bullet points, exact figures, and timestamp/source citations (e.g. [02:15 - 04:00] [1]).",
+    "",
+    "## Decisions Made",
+    "- List agreed decisions with exact terms, numbers, or dates (or state \"No formal decisions explicitly recorded.\").",
+    "",
+    "## Action Items",
+    "| Task | Owner | Due Date | Ref |",
+    "| --- | --- | --- | --- |",
+    "(One row per concrete follow-up or task; use TBD if owner or due date is unstated. Put timestamp + [n] in Ref. If none, include one row stating No explicit action items recorded.)",
+    "",
+    "## Open Questions & Follow-Ups",
+    "- Unresolved issues, risks, dependencies, or topics deferred to a future meeting.",
+    "",
+    "## Unclear / Verification Needed",
+    "- Flag any likely speech-to-text errors, unattributed speakers, ambiguous numbers, or cut-off remarks worth checking against the original audio."
+  );
+  return lines.join("\n");
+}
+
 function allChunks() {
   const hits = [];
   state.docs.filter(d => d.enabled !== false).forEach(d => d.chunks.forEach(c => hits.push({ doc: d, chunk: c })));
@@ -2895,13 +3269,14 @@ function buildPayload(userText, extra, web, hist) {
     (hist ? hist + "\n\n" : "") + userText + (extra ? "\n\n" + extra : "");
   return { messages: [{ role: "system", content: web ? SYS_WEB : SYS }, { role: "user", content: user }], srcs: packed.used };
 }
-async function runTask(task, onStatus) {
-  const hits = allChunks();
-  if (!hits.length) throw new Error("No sources checked. Select at least one source first.");
+async function runTaskOnHits(hits, instr, sysPrompt, digestPrompt, onStatus) {
+  if (!hits.length) throw new Error("No content found in the selected source(s).");
+  const sys = sysPrompt || SYS;
+  const dig = digestPrompt || DIGEST;
   const cap = Math.max(20000, Number(cfg.readcap) || 400000);
   const packed = packList(hits, cap);
   if (packed.used.length >= hits.length) {
-    return { messages: [{ role: "system", content: SYS }, { role: "user", content: "<sources>\n" + packed.parts.join("\n\n") + "\n</sources>\n\n" + task.instr }], srcs: packed.used, note: "Full read: " + hits.length + " chunks", warn: false };
+    return { messages: [{ role: "system", content: sys }, { role: "user", content: "<sources>\n" + packed.parts.join("\n\n") + "\n</sources>\n\n" + instr }], srcs: packed.used, note: "Full read: " + hits.length + " chunks", warn: false };
   }
   const batches = []; let i = 0;
   while (i < hits.length && batches.length < 12) {
@@ -2914,15 +3289,20 @@ async function runTask(task, onStatus) {
     if (onStatus) onStatus("Compressing long sources (batch " + (k + 1) + "/" + batches.length + ")…");
     let acc = "";
     await callModel([
-      { role: "system", content: "Compress strictly from the provided sources, preserving all numbers and facts." },
-      { role: "user", content: "<sources>\n" + batches[k].parts.join("\n\n") + "\n</sources>\n\n" + DIGEST }
+      { role: "system", content: "Compress strictly from the provided sources, preserving all timestamps, numbers, and facts." },
+      { role: "user", content: "<sources>\n" + batches[k].parts.join("\n\n") + "\n</sources>\n\n" + dig }
     ], c => { acc += c; });
     if (acc.trim()) digests.push(acc.trim());
   }
-  if (!digests.length) return { messages: [{ role: "system", content: SYS }, { role: "user", content: "<sources>\n" + packed.parts.join("\n\n") + "\n</sources>\n\n" + task.instr }], srcs: packed.used, note: "Used first " + packed.used.length + "/" + hits.length + " chunks", warn: true };
+  if (!digests.length) return { messages: [{ role: "system", content: sys }, { role: "user", content: "<sources>\n" + packed.parts.join("\n\n") + "\n</sources>\n\n" + instr }], srcs: packed.used, note: "Used first " + packed.used.length + "/" + hits.length + " chunks", warn: true };
   const merged = digests.map((d, k) => "[Batch " + (k + 1) + "]\n" + d).join("\n\n");
   const tail = complete ? "" : "\n\nNote: Only the first " + covered + "/" + hits.length + " chunks were included; state this coverage limit at the top.";
-  return { messages: [{ role: "system", content: SYS }, { role: "user", content: "<sources>\n" + merged + "\n</sources>\n\n" + task.instr + tail }], srcs: [], note: complete ? ("Synthesized across " + digests.length + " batches") : ("Partial read: " + covered + "/" + hits.length + " chunks"), warn: !complete };
+  return { messages: [{ role: "system", content: sys }, { role: "user", content: "<sources>\n" + merged + "\n</sources>\n\n" + instr + tail }], srcs: [], note: complete ? ("Synthesized across " + digests.length + " batches") : ("Partial read: " + covered + "/" + hits.length + " chunks"), warn: !complete };
+}
+async function runTask(task, onStatus) {
+  const hits = allChunks();
+  if (!hits.length) throw new Error("No sources checked. Select at least one source first.");
+  return runTaskOnHits(hits, task.instr, SYS, DIGEST, onStatus);
 }
 
 /* ===== OpenAI-Compatible API Layer ===== */
@@ -3067,16 +3447,32 @@ function switchView(v) {
 $$("[data-view]").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
 
 /* ===== Source Actions ===== */
-async function addDoc(name, text, kind) {
+async function addDoc(name, text, kind, meta) {
   const clean = String(text).replace(/\u0000/g, "").trim();
   if (!clean) throw new Error(name + " has no readable text.");
   const chunks = chunkText(clean, Number(cfg.chunk) || 600, 80);
-  const d = { id: "d" + Date.now() + Math.random().toString(36).slice(2, 7), name, size: clean.length, chunks, createdAt: Date.now(), enabled: true, cat: "", kind: kind || "" };
+  const m = meta && typeof meta === "object" ? meta : {};
+  const d = Object.assign({
+    id: "d" + Date.now() + Math.random().toString(36).slice(2, 7),
+    name, size: clean.length, chunks, createdAt: Date.now(), enabled: true, cat: "", kind: kind || ""
+  }, m);
+  if (d.cat && !(CATS.list || []).includes(d.cat)) {
+    CATS.list = CATS.list || [];
+    CATS.list.push(d.cat);
+    saveCats();
+  }
   await dbPut("docs", d); state.docs.push(d); buildIndex(); renderDocs(); refreshWarn();
+  return d;
 }
 async function handleFiles(list) {
-  let ok = 0;
+  const audioFiles = [];
+  const docFiles = [];
   for (const f of list) {
+    if (isAudioFile(f)) audioFiles.push(f);
+    else docFiles.push(f);
+  }
+  let ok = 0;
+  for (const f of docFiles) {
     try { const t = await fileToText(f); await addDoc(f.name, t); ok++; }
     catch (e) {
       const box = $("#uploadErrs");
@@ -3090,6 +3486,7 @@ async function handleFiles(list) {
     }
   }
   if (ok) toast("Added " + ok + " source" + (ok > 1 ? "s" : ""));
+  if (audioFiles.length) enqueueAudioFiles(audioFiles);
 }
 $("#uploadErrs").addEventListener("click", e => {
   const b = e.target.closest("[data-dismiss-banner]");
@@ -3102,8 +3499,14 @@ const dz = $("#dropzone");
 dz.addEventListener("drop", e => handleFiles([...e.dataTransfer.files]));
 
 $("#docList").addEventListener("click", async e => {
-  const t = e.target.closest ? e.target.closest("[data-del],[data-cat-del],[data-cat-set],.cat-h") : null;
+  const t = e.target.closest ? e.target.closest("[data-del],[data-cat-del],[data-cat-set],[data-minutes-id],.cat-h") : null;
   if (!t || e.target.tagName === "INPUT") return;
+  const minId = t.getAttribute("data-minutes-id");
+  if (minId) {
+    const d = state.docs.find(x => x.id === minId);
+    if (d) openMinutesDialog(d);
+    return;
+  }
   const del = t.getAttribute("data-del");
   if (del) {
     const d0 = state.docs.find(x => x.id === del);
@@ -3182,6 +3585,707 @@ $("#uSave").addEventListener("click", async () => {
   else $("#uMsg").textContent = "Added " + ok + ", failed " + fail + (lastErr ? " (" + lastErr + ")" : "") + (thin ? ". " + thin + " page(s) had <250 chars." : "");
 });
 
+/* ===== Audio (.m4a) Transcription & Meeting Minutes ===== */
+const AUDIO_EXTS = new Set(["m4a", "mp3", "wav", "aac", "mp4", "ogg", "webm", "flac"]);
+const OPENAI_DIRECT_EXTS = new Set(["flac", "mp3", "mp4", "mpeg", "mpga", "m4a", "ogg", "wav", "webm"]);
+const DS_MAX_BYTES = 7.8 * 1024 * 1024;
+const DS_MIN_SEC = 85;
+const DS_TARGET_SEC = 105;
+const DS_MAX_SEC = 112;
+const OAI_DIRECT_MAX_BYTES = 24 * 1024 * 1024;
+const OAI_CHUNK_MIN_SEC = 540;
+const OAI_CHUNK_TARGET_SEC = 580;
+const OAI_CHUNK_MAX_SEC = 600;
+
+function isAudioFile(f) {
+  if (!f) return false;
+  const ext = (String(f.name || "").split(".").pop() || "").toLowerCase();
+  if (AUDIO_EXTS.has(ext)) return true;
+  const mime = String(f.type || "").toLowerCase();
+  return mime.startsWith("audio/");
+}
+function fmtBytes(bytes) {
+  const b = Math.max(0, Number(bytes) || 0);
+  if (b < 1024) return b + " B";
+  if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+  return (b / (1024 * 1024)).toFixed(1) + " MB";
+}
+function fmtTime(sec) {
+  const s = Math.max(0, Math.round(Number(sec) || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = s % 60;
+  const p = n => String(n).padStart(2, "0");
+  return h > 0 ? (h + ":" + p(m) + ":" + p(ss)) : (p(m) + ":" + p(ss));
+}
+function asrHostOf(baseUrl) {
+  try { return new URL(baseUrl).hostname.toLowerCase(); } catch (e) { return ""; }
+}
+function resolveAsrConfig() {
+  const base = (String(cfg.asrBase || "").trim() || String(cfg.base || "").trim() || DEF.base).replace(/\/+$/, "");
+  const key = normKey(cfg.asrKey) || normKey(cfg.key);
+  const host = asrHostOf(base);
+  const pref = cfg.asrMode || "auto";
+  let mode = pref;
+  if (mode === "auto") {
+    mode = (host === "api.deepseek.com") ? "deepseek" : "openai";
+  }
+  const local = isLocalBase(base);
+  let model = String(cfg.asrModel || "").trim();
+  if (mode === "openai" && !model) {
+    model = (host === "api.groq.com") ? "whisper-large-v3-turbo" : "gpt-transcribe";
+  }
+  const endpoint = mode === "deepseek"
+    ? apiUrl("/tools/asr", base)
+    : apiUrl("/audio/transcriptions", base);
+  const label = mode === "deepseek"
+    ? "DeepSeek ASR (/v1/tools/asr)"
+    : (host === "api.groq.com" ? "Groq Whisper (" + model + ")" : "OpenAI-compat (" + model + ")");
+  return { base, key, host, mode, local, model, lang: String(cfg.asrLang || "").trim(), endpoint, label };
+}
+function updateAsrSummaryLabel() {
+  const el = $("#asrSumSub");
+  if (!el) return;
+  const m = $("#cAsrMode") ? $("#cAsrMode").value : (cfg.asrMode || "auto");
+  const b = $("#cAsrBase") ? $("#cAsrBase").value.trim() : (cfg.asrBase || "");
+  if (m === "deepseek") el.textContent = "DeepSeek ASR";
+  else if (m === "openai") el.textContent = b ? asrHostOf(b) || "OpenAI-compat" : "OpenAI-compat";
+  else {
+    const h = asrHostOf(b || ($("#cBase") ? $("#cBase").value.trim() : cfg.base) || DEF.base);
+    el.textContent = h === "api.deepseek.com" ? "Auto · DeepSeek" : "Auto · OpenAI-compat";
+  }
+}
+
+function probeAudioDuration(file) {
+  return new Promise(res => {
+    let done = false;
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("audio");
+    a.preload = "metadata";
+    const finish = val => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      a.onloadedmetadata = null;
+      a.onerror = null;
+      a.removeAttribute("src");
+      try { a.load(); } catch (e) {}
+      URL.revokeObjectURL(url);
+      res(Number.isFinite(val) && val > 0 ? val : 0);
+    };
+    const timer = setTimeout(() => finish(0), 3500);
+    a.onloadedmetadata = () => finish(a.duration);
+    a.onerror = () => finish(0);
+    a.src = url;
+  });
+}
+
+async function decodeAudioFile(file) {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) throw new Error("Your browser does not support Web Audio decoding. Use modern Chrome, Edge, or Safari.");
+  let ab = await file.arrayBuffer();
+  const ctx = new Ctx();
+  try {
+    const buf = await new Promise((resolve, reject) => {
+      let settled = false;
+      try {
+        const ret = ctx.decodeAudioData(
+          ab,
+          decoded => { if (!settled) { settled = true; resolve(decoded); } },
+          err => { if (!settled) { settled = true; reject(err || new Error("Could not decode audio.")); } }
+        );
+        if (ret && typeof ret.then === "function") {
+          ret.then(
+            decoded => { if (!settled) { settled = true; resolve(decoded); } },
+            err => { if (!settled) { settled = true; reject(err || new Error("Could not decode audio.")); } }
+          );
+        }
+      } catch (e) {
+        if (!settled) { settled = true; reject(e); }
+      }
+    });
+    ab = null;
+    return buf;
+  } catch (e) {
+    throw new Error("Could not decode \"" + file.name + "\". If it is DRM-protected or uses an unsupported codec (e.g. ALAC in some browsers), convert it to standard AAC .m4a, .mp3, or .wav.");
+  } finally {
+    try { await ctx.close(); } catch (e) {}
+  }
+}
+
+function findSilenceSplit(audioBuffer, startSample, minSec, targetSec, maxSec) {
+  const sr = audioBuffer.sampleRate;
+  const total = audioBuffer.length;
+  const maxEnd = Math.min(total, startSample + Math.floor(maxSec * sr));
+  if (maxEnd >= total) return total;
+
+  const minEnd = Math.min(maxEnd, startSample + Math.floor(minSec * sr));
+  const targetEnd = Math.min(maxEnd, startSample + Math.floor(targetSec * sr));
+  if (maxEnd - minEnd < sr) return targetEnd;
+
+  const nCh = Math.max(1, audioBuffer.numberOfChannels);
+  const channels = [];
+  for (let c = 0; c < nCh; c++) channels.push(audioBuffer.getChannelData(c));
+
+  const win = Math.max(1, Math.floor(sr * 0.1));
+  const step = Math.max(1, Math.floor(sr / 4000));
+  let bestPos = targetEnd;
+  let bestScore = Infinity;
+
+  for (let p = minEnd; p + win <= maxEnd; p += win) {
+    let sumSq = 0;
+    let count = 0;
+    for (let i = p; i < p + win; i += step) {
+      let s = 0;
+      for (let c = 0; c < nCh; c++) s += channels[c][i];
+      s /= nCh;
+      sumSq += s * s;
+      count++;
+    }
+    const rms = count ? Math.sqrt(sumSq / count) : 0;
+    const distBias = Math.abs(p - targetEnd) / (maxEnd - minEnd + 1);
+    const score = rms + distBias * 0.008;
+    if (score < bestScore) {
+      bestScore = score;
+      bestPos = p + Math.floor(win / 2);
+    }
+  }
+  return Math.min(maxEnd, Math.max(minEnd, bestPos));
+}
+
+function planAudioChunks(audioBuffer, minSec, targetSec, maxSec) {
+  const sr = audioBuffer.sampleRate;
+  const total = audioBuffer.length;
+  const chunks = [];
+  let start = 0;
+  while (start < total) {
+    const remainingSec = (total - start) / sr;
+    let end;
+    if (remainingSec <= maxSec) {
+      end = total;
+    } else {
+      end = findSilenceSplit(audioBuffer, start, minSec, targetSec, maxSec);
+      if (end <= start) end = Math.min(total, start + Math.floor(maxSec * sr));
+    }
+    chunks.push({ s0: start, s1: end, startSec: start / sr, endSec: end / sr });
+    start = end;
+  }
+  return chunks;
+}
+
+function sliceToMonoWav16(audioBuffer, startSample, endSample, targetRate) {
+  const srcRate = audioBuffer.sampleRate;
+  const outRate = targetRate || 16000;
+  const nCh = Math.max(1, audioBuffer.numberOfChannels);
+  const channels = [];
+  for (let c = 0; c < nCh; c++) channels.push(audioBuffer.getChannelData(c));
+
+  const srcLen = Math.max(0, endSample - startSample);
+  const outLen = Math.max(1, Math.round(srcLen * outRate / srcRate));
+  const dataBytes = outLen * 2;
+  const buf = new ArrayBuffer(44 + dataBytes);
+  const dv = new DataView(buf);
+
+  const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) dv.setUint8(off + i, str.charCodeAt(i)); };
+  writeStr(0, "RIFF");
+  dv.setUint32(4, 36 + dataBytes, true);
+  writeStr(8, "WAVE");
+  writeStr(12, "fmt ");
+  dv.setUint32(16, 16, true);
+  dv.setUint16(20, 1, true);          // PCM
+  dv.setUint16(22, 1, true);          // Mono (important: DeepSeek stereo only reads left channel)
+  dv.setUint32(24, outRate, true);
+  dv.setUint32(28, outRate * 2, true);
+  dv.setUint16(32, 2, true);
+  dv.setUint16(34, 16, true);
+  writeStr(36, "data");
+  dv.setUint32(40, dataBytes, true);
+
+  const ratio = srcRate / outRate;
+  let outOff = 44;
+  if (ratio >= 1) {
+    for (let i = 0; i < outLen; i++) {
+      const a = startSample + Math.floor(i * ratio);
+      const b = Math.min(endSample, Math.max(a + 1, startSample + Math.floor((i + 1) * ratio)));
+      let sum = 0;
+      for (let j = a; j < b; j++) {
+        let m = 0;
+        for (let c = 0; c < nCh; c++) m += channels[c][j];
+        sum += m / nCh;
+      }
+      const s = Math.max(-1, Math.min(1, sum / (b - a)));
+      dv.setInt16(outOff, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      outOff += 2;
+    }
+  } else {
+    for (let i = 0; i < outLen; i++) {
+      const pos = startSample + i * ratio;
+      const idx0 = Math.min(endSample - 1, Math.floor(pos));
+      const idx1 = Math.min(endSample - 1, idx0 + 1);
+      const frac = pos - idx0;
+      let m0 = 0, m1 = 0;
+      for (let c = 0; c < nCh; c++) { m0 += channels[c][idx0]; m1 += channels[c][idx1]; }
+      const s = Math.max(-1, Math.min(1, ((m0 * (1 - frac)) + (m1 * frac)) / nCh));
+      dv.setInt16(outOff, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      outOff += 2;
+    }
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+function sleepAbort(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal && signal.aborted) return reject(new Error("Stopped."));
+    const onAbort = () => { clearTimeout(tm); reject(new Error("Stopped.")); };
+    const tm = setTimeout(() => {
+      if (signal) signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    if (signal) signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+function httpAsrHint(status, mode) {
+  if (status === 400) return mode === "deepseek" ? "Unsupported audio format or missing file" : "Bad request / unsupported format or parameter";
+  if (status === 401) return "Invalid API key";
+  if (status === 402) return "Insufficient balance";
+  if (status === 408) return "Upload timed out";
+  if (status === 413) return mode === "deepseek" ? "Segment exceeds 8 MiB limit" : "File exceeds endpoint size limit (typically 25 MB)";
+  if (status === 429) return "Rate limit exceeded";
+  if (status === 503) return "ASR service busy";
+  if (status === 504) return "Transcription timed out";
+  return "";
+}
+
+async function transcribeSingleBlob(blob, filename, asr, promptHint, signal) {
+  let attempt = 0;
+  for (;;) {
+    attempt++;
+    const fd = new FormData();
+    fd.append("file", blob, filename);
+    if (asr.mode === "openai") {
+      fd.append("model", asr.model);
+      if (asr.lang) {
+        if (/^gpt-transcribe/i.test(asr.model)) fd.append("languages[]", asr.lang);
+        else fd.append("language", asr.lang);
+      }
+      if (promptHint && /^whisper/i.test(asr.model)) {
+        fd.append("prompt", String(promptHint).slice(0, 600));
+      }
+    }
+    const headers = {};
+    if (asr.key) headers["Authorization"] = "Bearer " + asr.key;
+    let r;
+    try {
+      r = await fetchT(asr.endpoint, { method: "POST", headers, body: fd, signal }, 180000);
+    } catch (e) {
+      if (e.message === "Stopped." || (signal && signal.aborted)) throw new Error("Stopped.");
+      if (attempt <= 2) { await sleepAbort(1500 * attempt, signal); continue; }
+      throw new Error("ASR connection failed: " + e.message);
+    }
+    if (!r.ok) {
+      let bodyTxt = "";
+      try { bodyTxt = await r.text(); } catch (e) {}
+      if ((r.status === 429 || r.status === 503 || r.status === 504) && attempt <= 2) {
+        await sleepAbort(1800 * attempt, signal);
+        continue;
+      }
+      const hint = httpAsrHint(r.status, asr.mode);
+      const err = new Error("HTTP " + r.status + (hint ? " (" + hint + ")" : "") + (bodyTxt ? " · " + bodyTxt.slice(0, 200) : ""));
+      err.fatal = (r.status === 400 || r.status === 401 || r.status === 402 || r.status === 404 || r.status === 413);
+      throw err;
+    }
+    const raw = await r.text();
+    let txt = "";
+    try {
+      const j = JSON.parse(raw);
+      if (j && j.error) throw new Error(j.error.message || "ASR error.");
+      txt = String((j && j.text) || "").trim();
+    } catch (e) {
+      if (e.message && e.message !== "Unexpected token" && raw.trim().startsWith("{")) throw e;
+      txt = raw.trim();
+    }
+    return txt;
+  }
+}
+
+async function transcribeAudioFile(file, opts, signal, onProgress) {
+  const asr = resolveAsrConfig();
+  if (asr.local) {
+    throw new Error("Local endpoint (" + asr.base + ") has no built-in audio transcription API. Set a cloud ASR URL & key (DeepSeek, OpenAI, or Groq) in Settings → Audio Transcription (.m4a).");
+  }
+  if (!asr.key) {
+    throw new Error("Add your API key in Settings (or an ASR API key under Settings → Audio Transcription).");
+  }
+  const ext = (String(file.name || "").split(".").pop() || "").toLowerCase();
+  const safeBaseName = String(file.name || "audio").replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 40) || "audio";
+  const today = new Date().toISOString().slice(0, 10);
+
+  // Fast path: OpenAI-compatible endpoints accept .m4a directly up to 24 MiB with zero browser decoding
+  if (asr.mode === "openai" && file.size <= OAI_DIRECT_MAX_BYTES && OPENAI_DIRECT_EXTS.has(ext)) {
+    onProgress({ pct: 12, text: "Uploading audio directly to " + asr.label + "…", sub: fmtBytes(file.size) + " · direct upload (no re-encoding)" });
+    const dur = await probeAudioDuration(file);
+    const txt = await transcribeSingleBlob(file, file.name, asr, opts.hint, signal);
+    const durLabel = dur ? fmtTime(dur) : "";
+    const header =
+      "Audio Transcript: " + file.name + "\n" +
+      (durLabel ? "Duration: " + durLabel + " | " : "") +
+      "Transcribed via: " + asr.label + " (" + today + ")\n" +
+      "Note: Auto-transcribed text; verify speaker names, numbers, and proper nouns against the recording.";
+    const segLabel = durLabel ? ("[00:00 - " + durLabel + "]") : "[00:00]";
+    onProgress({ pct: 100, text: "Transcription complete", sub: durLabel || fmtBytes(file.size) });
+    return {
+      text: header + "\n\n" + segLabel + "\n" + (txt || "(No speech detected.)"),
+      durationSec: dur || 0,
+      durationLabel: durLabel,
+      asrProvider: asr.label
+    };
+  }
+
+  // Decode client-side for DeepSeek ASR (requires 16-bit PCM WAV <=120s, <=8 MiB) or oversized OpenAI files
+  onProgress({ pct: 6, text: "Decoding " + file.name + " in browser…", sub: fmtBytes(file.size) + " · converting to 16 kHz mono WAV" });
+  let decoded = await decodeAudioFile(file);
+  if (signal && signal.aborted) { decoded = null; throw new Error("Stopped."); }
+
+  const durSec = decoded.duration || 0;
+  const durLabel = fmtTime(durSec);
+  const minS = asr.mode === "deepseek" ? DS_MIN_SEC : OAI_CHUNK_MIN_SEC;
+  const tgtS = asr.mode === "deepseek" ? DS_TARGET_SEC : OAI_CHUNK_TARGET_SEC;
+  const maxS = asr.mode === "deepseek" ? DS_MAX_SEC : OAI_CHUNK_MAX_SEC;
+  const plan = planAudioChunks(decoded, minS, tgtS, maxS);
+  const total = plan.length;
+  const results = new Array(total).fill("");
+  let doneCount = 0;
+  let nextIdx = 0;
+  let fatalErr = null;
+  const localAbort = new AbortController();
+  const onExtAbort = () => localAbort.abort();
+  if (signal) signal.addEventListener("abort", onExtAbort, { once: true });
+
+  onProgress({
+    pct: 12,
+    text: "Transcribing 0 / " + total + " segment" + (total > 1 ? "s" : "") + "…",
+    sub: "Duration: " + durLabel + " · silence-aware 16 kHz mono WAV (≤" + maxS + "s each)"
+  });
+
+  const concurrency = Math.min(2, total);
+  async function worker() {
+    for (;;) {
+      if (fatalErr || localAbort.signal.aborted) return;
+      const idx = nextIdx++;
+      if (idx >= total) return;
+      const ch = plan[idx];
+      const wav = sliceToMonoWav16(decoded, ch.s0, ch.s1, 16000);
+      if (asr.mode === "deepseek" && wav.size > DS_MAX_BYTES) {
+        fatalErr = new Error("Segment " + (idx + 1) + " is " + fmtBytes(wav.size) + " (>8 MiB limit).");
+        localAbort.abort();
+        return;
+      }
+      const segRange = fmtTime(ch.startSec) + " - " + fmtTime(ch.endSec);
+      try {
+        const txt = await transcribeSingleBlob(wav, safeBaseName + "_part" + (idx + 1) + ".wav", asr, opts.hint, localAbort.signal);
+        results[idx] = txt;
+      } catch (e) {
+        if (localAbort.signal.aborted && !fatalErr && (signal && signal.aborted)) return;
+        fatalErr = new Error("Segment " + (idx + 1) + "/" + total + " (" + segRange + "): " + e.message);
+        localAbort.abort();
+        return;
+      }
+      doneCount++;
+      const pct = Math.min(98, 12 + Math.round((doneCount / total) * 86));
+      onProgress({
+        pct,
+        text: "Transcribing " + doneCount + " / " + total + " segment" + (total > 1 ? "s" : "") + "…",
+        sub: "Last done: [" + segRange + "] · " + asr.label
+      });
+    }
+  }
+
+  try {
+    await Promise.all(Array.from({ length: concurrency }, () => worker()));
+  } finally {
+    if (signal) signal.removeEventListener("abort", onExtAbort);
+    decoded = null;
+  }
+
+  if (signal && signal.aborted) throw new Error("Stopped.");
+  if (fatalErr) throw fatalErr;
+
+  const header =
+    "Audio Transcript: " + file.name + "\n" +
+    "Duration: " + durLabel + " | Segments: " + total + " | Transcribed via: " + asr.label + " (" + today + ")\n" +
+    "Note: Auto-transcribed text; verify speaker names, numbers, and proper nouns against the recording.";
+  const body = plan.map((ch, i) => {
+    const segRange = fmtTime(ch.startSec) + " - " + fmtTime(ch.endSec);
+    return "[" + segRange + "]\n" + (results[i] || "(No speech detected in this segment.)");
+  }).join("\n\n");
+
+  onProgress({ pct: 100, text: "Transcription complete", sub: durLabel + " · " + total + " segment" + (total > 1 ? "s" : "") });
+  return {
+    text: header + "\n\n" + body,
+    durationSec: durSec,
+    durationLabel: durLabel,
+    asrProvider: asr.label
+  };
+}
+
+async function generateMeetingMinutes(doc, opts) {
+  if (state.busy) { toast("Wait for the current Chat response to finish."); return; }
+  if (!doc || !doc.chunks || !doc.chunks.length) { toast("This source has no transcript text."); return; }
+  if (!normKey(cfg.key) && !isLocalBase()) { toast("Add your API key in Settings."); openSettings(); return; }
+
+  if (window.innerWidth <= 900) document.body.classList.remove("drawer-open");
+  switchView("chat");
+
+  const o = opts || {};
+  const qLabel = "Generate meeting minutes for " + (doc.name || "audio recording");
+  const turn = {
+    id: newTurnId(),
+    q: qLabel,
+    a: "",
+    srcs: [],
+    links: [],
+    err: "",
+    web: false,
+    full: true,
+    note: "Meeting minutes" + (doc.durationLabel ? " · " + doc.durationLabel : ""),
+    model: resolveModel(cfg.model, cfg.modelX)
+  };
+  const turnIdx = state.turns.length;
+  state.turns.push(turn);
+  renderChat({ scroll: "turn-start" });
+  state.busy = true;
+  $("#btnAsk").hidden = true;
+  $("#btnStop").hidden = false;
+  const paint = makePainter(turn, turnIdx);
+  try {
+    const hits = doc.chunks.map(c => ({ doc, chunk: c }));
+    const instr = buildMinutesInstr(doc, o);
+    const r = await runTaskOnHits(hits, instr, MINUTES_SYS, MINUTES_DIGEST, msg => {
+      const liveNode = $('#chatLog [data-a="' + turnIdx + '"]');
+      if (liveNode) liveNode.innerHTML = '<span style="color:var(--ink-muted)">' + esc(msg) + '</span>';
+    });
+    turn.srcs = r.srcs || [];
+    turn.note = "Meeting minutes" + (doc.durationLabel ? " · " + doc.durationLabel : "") + (r.note ? " · " + r.note : "");
+    renderChat({ scroll: "preserve" });
+    await callModel(r.messages, paint);
+    if (!turn.a) turn.err = "Model returned an empty response.";
+  } catch (e) {
+    turn.err = e.message;
+  } finally {
+    paint.flush();
+    state.busy = false;
+    state.ctrl = null;
+    $("#btnAsk").hidden = false;
+    $("#btnStop").hidden = true;
+    renderChat({ scroll: "preserve" });
+    saveTurns();
+  }
+}
+
+/* ===== Audio Dialog Queue & Controls ===== */
+const audState = { queue: [], running: false, ctrl: null, timer: 0, t0: 0 };
+
+function populateCatSelect(sel) {
+  const cats = allCats().sort((a, b) => a.localeCompare(b));
+  const keep = sel.value;
+  sel.innerHTML = '<option value="">Uncategorized</option>' + cats.map(c => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join("");
+  if (cats.includes(keep)) sel.value = keep;
+}
+function updateAudStartLabel() {
+  const auto = $("#audAutoMin").checked;
+  $("#audStart").textContent = auto ? "Transcribe & Generate Minutes" : "Transcribe to Sources";
+}
+function showCurrentAudioItem() {
+  const f = audState.queue[0];
+  if (!f) { $("#dlgAudio").close(); return; }
+  const n = audState.queue.length;
+  $("#audQueueNote").hidden = n <= 1;
+  $("#audQueueNote").textContent = n + " audio files queued. Processing sequentially starting with:";
+  $("#audFileName").textContent = f.name;
+  $("#audFileSize").textContent = fmtBytes(f.size);
+  $("#audDuration").textContent = "";
+  const asr = resolveAsrConfig();
+  const rp = $("#audRoutePill");
+  rp.textContent = asr.local ? "Local URL (no ASR)" : asr.label;
+  rp.classList.toggle("warn", asr.local || !asr.key);
+
+  const isMobile = window.innerWidth <= 900;
+  let warnMsg = "";
+  let showCfgBtn = false;
+  if (asr.local) {
+    warnMsg = "Your main endpoint is local (" + asr.base + "), which has no built-in audio transcription endpoint. Open Settings → Audio Transcription (.m4a) to configure DeepSeek, OpenAI, or Groq ASR.";
+    showCfgBtn = true;
+  } else if (!asr.key) {
+    warnMsg = "No API key configured yet. Add your API key in Settings before transcribing.";
+    showCfgBtn = true;
+  } else if (asr.mode === "deepseek" && ((isMobile && f.size > 30 * 1024 * 1024) || f.size > 80 * 1024 * 1024)) {
+    warnMsg = "Large audio file (" + fmtBytes(f.size) + "): browser-side decoding for DeepSeek WAV splitting can use substantial RAM on long recordings. Desktop Chrome/Edge/Safari is recommended if mobile crashes.";
+  }
+  $("#audWarnBox").hidden = !warnMsg;
+  $("#audWarnText").textContent = warnMsg;
+  $("#audOpenCfg").hidden = !showCfgBtn;
+
+  $("#audErrBox").hidden = true;
+  $("#audErrBox").textContent = "";
+  $("#audProgWrap").hidden = true;
+  $("#audProgFill").style.width = "0%";
+  $("#audProgPct").textContent = "0%";
+  $("#audStart").disabled = false;
+  $("#audAutoMin").disabled = false;
+  $("#audMinLang").disabled = false;
+  $("#audCat").disabled = false;
+  $("#audHint").disabled = false;
+  $("#audCancel").textContent = "Cancel";
+  populateCatSelect($("#audCat"));
+  updateAudStartLabel();
+
+  if (f.size < 120 * 1024 * 1024) {
+    probeAudioDuration(f).then(dur => {
+      if (audState.queue[0] === f && dur > 0) $("#audDuration").textContent = "· " + fmtTime(dur);
+    });
+  }
+}
+function enqueueAudioFiles(files) {
+  audState.queue.push(...files);
+  if (!$("#dlgAudio").open) {
+    showCurrentAudioItem();
+    $("#dlgAudio").showModal();
+  } else {
+    const n = audState.queue.length;
+    $("#audQueueNote").hidden = n <= 1;
+    $("#audQueueNote").textContent = n + " audio files queued.";
+  }
+}
+$("#audAutoMin").addEventListener("change", updateAudStartLabel);
+$("#audOpenCfg").addEventListener("click", () => { openSettings(); const det = $("#asrDetails"); if (det) det.open = true; });
+function cancelAudioDialog() {
+  if (audState.running && audState.ctrl) {
+    audState.ctrl.abort();
+    return;
+  }
+  audState.queue = [];
+  $("#dlgAudio").close();
+}
+$("#audCancel").addEventListener("click", cancelAudioDialog);
+$("#audCloseX").addEventListener("click", cancelAudioDialog);
+$("#dlgAudio").addEventListener("cancel", e => {
+  if (audState.running && audState.ctrl) {
+    e.preventDefault();
+    audState.ctrl.abort();
+  } else {
+    audState.queue = [];
+  }
+});
+
+$("#audStart").addEventListener("click", async () => {
+  if (audState.running || !audState.queue.length) return;
+  const asr = resolveAsrConfig();
+  if (asr.local || !asr.key) {
+    openSettings();
+    const det = $("#asrDetails");
+    if (det) det.open = true;
+    toast(asr.local ? "Configure a cloud ASR endpoint first." : "Add your API key first.");
+    return;
+  }
+  const f = audState.queue[0];
+  const opts = {
+    autoMinutes: $("#audAutoMin").checked,
+    lang: $("#audMinLang").value || "match",
+    cat: $("#audCat").value || "",
+    hint: $("#audHint").value.trim()
+  };
+  audState.running = true;
+  audState.ctrl = new AbortController();
+  audState.t0 = Date.now();
+  $("#audStart").disabled = true;
+  $("#audAutoMin").disabled = true;
+  $("#audMinLang").disabled = true;
+  $("#audCat").disabled = true;
+  $("#audHint").disabled = true;
+  $("#audCancel").textContent = "Stop";
+  $("#audErrBox").hidden = true;
+  $("#audProgWrap").hidden = false;
+
+  let lastSub = "";
+  const updateElapsed = () => {
+    const secs = Math.floor((Date.now() - audState.t0) / 1000);
+    $("#audProgSub").textContent = "Elapsed " + fmtTime(secs) + (lastSub ? " · " + lastSub : "");
+  };
+  audState.timer = setInterval(updateElapsed, 500);
+
+  let savedDoc = null;
+  try {
+    const res = await transcribeAudioFile(f, opts, audState.ctrl.signal, p => {
+      $("#audProgText").textContent = p.text || "Working…";
+      const pct = Math.max(0, Math.min(100, Number(p.pct) || 0));
+      $("#audProgPct").textContent = pct + "%";
+      $("#audProgFill").style.width = pct + "%";
+      lastSub = p.sub || "";
+      updateElapsed();
+    });
+    savedDoc = await addDoc(f.name, res.text, "audio", {
+      cat: opts.cat,
+      durationSec: res.durationSec,
+      durationLabel: res.durationLabel,
+      asrProvider: res.asrProvider
+    });
+    audState.queue.shift();
+    toast("Transcribed " + f.name);
+  } catch (e) {
+    $("#audErrBox").textContent = e.message;
+    $("#audErrBox").hidden = false;
+    $("#audProgText").textContent = e.message === "Stopped." ? "Cancelled" : "Transcription failed";
+  } finally {
+    clearInterval(audState.timer);
+    audState.running = false;
+    audState.ctrl = null;
+    $("#audStart").disabled = false;
+    $("#audAutoMin").disabled = false;
+    $("#audMinLang").disabled = false;
+    $("#audCat").disabled = false;
+    $("#audHint").disabled = false;
+    $("#audCancel").textContent = "Cancel";
+  }
+
+  if (savedDoc) {
+    if (audState.queue.length) {
+      showCurrentAudioItem();
+      if (opts.autoMinutes) {
+        // Keep user focused; notify them Minutes button is available per recording or auto-run last one
+        toast("Added " + savedDoc.name + " · click Minutes on it anytime, or continuing queue…");
+      }
+    } else {
+      $("#dlgAudio").close();
+      if (opts.autoMinutes) {
+        await generateMeetingMinutes(savedDoc, { lang: opts.lang, hint: opts.hint });
+      }
+    }
+  }
+});
+
+let minDlgDoc = null;
+function openMinutesDialog(doc) {
+  minDlgDoc = doc;
+  $("#minDocName").textContent = doc.name || "Audio recording";
+  const parts = [];
+  if (doc.durationLabel) parts.push("Duration " + doc.durationLabel);
+  parts.push((doc.chunks || []).length + " chunks");
+  parts.push((doc.size || 0).toLocaleString() + " chars");
+  $("#minDocMeta").textContent = parts.join(" · ");
+  $("#minLang").value = "match";
+  $("#minHint").value = "";
+  $("#dlgMinutes").showModal();
+}
+$("#minGo").addEventListener("click", () => {
+  const d = minDlgDoc;
+  if (!d) return;
+  const lang = $("#minLang").value || "match";
+  const hint = $("#minHint").value.trim();
+  $("#dlgMinutes").close();
+  generateMeetingMinutes(d, { lang, hint });
+});
+
 /* ===== Chat ===== */
 async function ask() {
   if (state.busy) return;
@@ -3249,18 +4353,21 @@ $("#btnClearChat").addEventListener("click", async () => {
 $("#btnPreview").addEventListener("click", () => {
   const q = $("#q").value.trim(); if (!q) { toast("Enter a question first."); return; }
   const full = $("#useFull").checked;
-  const web = $("#useWeb").checked && !full;
+  const rawWeb = $("#useWeb").checked;
+  const web = rawWeb && !full;
   const onlysite = (cfg.onlysite || "").trim();
   const model = resolveModel(cfg.model, cfg.modelX);
   const hist = historyText(3);
   if (full) {
+    if (rawWeb) toast("Web search is skipped when Full read is enabled.");
     const hits = allChunks();
     const cap = Math.max(20000, Number(cfg.readcap) || 400000);
     const packed = packList(hits, cap);
     const complete = packed.used.length >= hits.length;
-    const modeNote = complete
+    const modeNote = (complete
       ? "Mode: Full read (" + hits.length + " chunks, " + packed.total.toLocaleString() + " chars)"
-      : "Mode: Full read — exceeds " + cap.toLocaleString() + "-char limit (" + hits.length + " chunks; will compress in batches)";
+      : "Mode: Full read — exceeds " + cap.toLocaleString() + "-char limit (" + hits.length + " chunks; will compress in batches)")
+      + (rawWeb ? "\nNote: Web search is skipped when Full read is enabled." : "");
     const rawBody = packed.parts.length
       ? "<sources>\n" + packed.parts.join("\n\n") + "\n</sources>\n\n" + (hist ? hist + "\n\n" : "") + "Question: " + q
       : "(No sources checked.)";
@@ -3410,53 +4517,61 @@ $("#mnExistingTags").addEventListener("click", e => {
   renderMarkTagsUI();
 });
 $("#mnSave").addEventListener("click", async () => {
-  const pending = $("#mnTagInput").value.trim();
-  if (pending) { addTagsToModal(pending); $("#mnTagInput").value = ""; }
+  const btn = $("#mnSave");
+  if (btn.disabled) return;
+  btn.disabled = true;
+  try {
+    const pending = $("#mnTagInput").value.trim();
+    if (pending) { addTagsToModal(pending); $("#mnTagInput").value = ""; }
 
-  const title = $("#mnTitle").value.trim() || "Untitled note";
-  const tags = markCtx.tags.slice();
+    const title = $("#mnTitle").value.trim() || "Untitled note";
+    const tags = markCtx.tags.slice();
 
-  if (markCtx.mode === "edit" && markCtx.noteId) {
-    const n = state.notes.find(x => x.id === markCtx.noteId);
-    if (!n) return;
-    n.title = title;
-    n.tags = tags;
-    n.updatedAt = Date.now();
+    if (markCtx.mode === "edit" && markCtx.noteId) {
+      const idx = state.notes.findIndex(x => x.id === markCtx.noteId);
+      if (idx < 0) return;
+      const updated = Object.assign({}, state.notes[idx], { title, tags, updatedAt: Date.now() });
+      await dbPut("notes", updated);
+      state.notes[idx] = updated;
+      renderNotes();
+      refreshMarkButtons();
+      $("#dlgMarkNote").close();
+      toast("Note updated");
+      return;
+    }
+
+    const t = markCtx.turn;
+    if (!t || !t.a) { toast("Answer is empty."); return; }
+    if (!t.id) { t.id = newTurnId(); await saveTurns(); }
+    const slimSrcs = (t.srcs || []).map(x => ({
+      doc: { name: (x.doc && x.doc.name) || "" },
+      chunk: { page: (x.chunk && x.chunk.page) || null, text: (x.chunk && x.chunk.text) || "" }
+    }));
+    const n = {
+      id: "n" + Date.now() + Math.random().toString(36).slice(2, 5),
+      turnKey: turnKeyOf(t),
+      title,
+      question: t.q || "",
+      body: t.a,
+      tags,
+      model: t.model || "",
+      web: !!t.web,
+      links: t.links || [],
+      srcs: slimSrcs,
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    };
     await dbPut("notes", n);
+    state.notes.unshift(n);
     renderNotes();
     refreshMarkButtons();
     $("#dlgMarkNote").close();
-    toast("Note updated");
-    return;
+    toast(tags.length ? ("Saved to Notes (" + tags.map(tg => "#" + tg).join(", ") + ")") : "Saved to Notes");
+  } catch (e) {
+    toast("Failed to save note: " + e.message);
+  } finally {
+    btn.disabled = false;
   }
-
-  const t = markCtx.turn;
-  if (!t || !t.a) { toast("Answer is empty."); return; }
-  if (!t.id) { t.id = newTurnId(); saveTurns(); }
-  const slimSrcs = (t.srcs || []).map(x => ({
-    doc: { name: (x.doc && x.doc.name) || "" },
-    chunk: { page: (x.chunk && x.chunk.page) || null, text: (x.chunk && x.chunk.text) || "" }
-  }));
-  const n = {
-    id: "n" + Date.now() + Math.random().toString(36).slice(2, 5),
-    turnKey: turnKeyOf(t),
-    title,
-    question: t.q || "",
-    body: t.a,
-    tags,
-    model: t.model || "",
-    web: !!t.web,
-    links: t.links || [],
-    srcs: slimSrcs,
-    createdAt: Date.now(),
-    updatedAt: Date.now()
-  };
-  await dbPut("notes", n);
-  state.notes.unshift(n);
-  renderNotes();
-  refreshMarkButtons();
-  $("#dlgMarkNote").close();
-  toast(tags.length ? ("Saved to Notes (" + tags.map(tg => "#" + tg).join(", ") + ")") : "Saved to Notes");
 });
 $("#mnRemove").addEventListener("click", async () => {
   if (!markCtx.noteId) return;
@@ -3539,7 +4654,7 @@ $("#notesList").addEventListener("click", async e => {
   if (exp) {
     const n = state.notes.find(x => x.id === exp.getAttribute("data-nexport")); if (!n) return;
     const fname = noteExportFilename(n);
-    dl(fname, formatNoteMarkdown(n, "# "));
+    dl(fname, formatNoteMarkdown(n, "# "), "text/markdown;charset=utf-8");
     toast("Exported " + fname);
     return;
   }
@@ -3547,10 +4662,28 @@ $("#notesList").addEventListener("click", async e => {
   if (cp) {
     const n = state.notes.find(x => x.id === cp.getAttribute("data-copy")); if (!n) return;
     const text = formatNoteMarkdown(n, "# ");
-    try { await navigator.clipboard.writeText(text); } catch (err) {
-      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch (err) {
+      let ta = null;
+      try {
+        ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        copied = !!document.execCommand("copy");
+      } catch (err2) {
+        copied = false;
+      } finally {
+        if (ta) ta.remove();
+      }
     }
-    toast("Copied Markdown");
+    toast(copied ? "Copied Markdown" : "Copy failed — select and copy manually");
   }
 });
 
@@ -3567,18 +4700,19 @@ function noteExportFilename(n) {
 }
 function formatNoteMarkdown(n, headingPrefix) {
   const tags = getNoteTags(n);
-  const lines = [headingPrefix + (n.title || "Untitled note")];
+  const cleanTitle = String((n && n.title) || "Untitled note").replace(/[\r\n]+/g, " ").trim() || "Untitled note";
+  const lines = [headingPrefix + cleanTitle];
   const meta = [];
   if (n.createdAt) meta.push("Saved: " + new Date(n.createdAt).toLocaleString());
   if (tags.length) meta.push("Tags: " + tags.map(t => "#" + t).join(", "));
   if (meta.length) lines.push("", meta.join("  |  "));
-  if (n.question) lines.push("", "> **Question:** " + n.question.replace(/\n+/g, " "));
+  if (n.question) lines.push("", "> **Question:** " + String(n.question).replace(/[\r\n]+/g, " "));
   lines.push("", n.body || "");
   if (Array.isArray(n.srcs) && n.srcs.length) {
     lines.push("", headingPrefix.trim() + "# Sources", "");
     n.srcs.forEach((s, j) => {
-      const name = (s.doc && s.doc.name) || "Source";
-      const page = s.chunk && s.chunk.page ? " · " + s.chunk.page : "";
+      const name = String((s && s.doc && s.doc.name) || "Source").replace(/[\r\n]+/g, " ");
+      const page = s && s.chunk && s.chunk.page ? " · " + String(s.chunk.page).replace(/[\r\n]+/g, " ") : "";
       lines.push("- **[" + (j + 1) + "]** " + name + page);
     });
   }
@@ -3586,15 +4720,17 @@ function formatNoteMarkdown(n, headingPrefix) {
     lines.push("", headingPrefix.trim() + "# References", "");
     n.links.forEach(l => {
       const u = String((l && l.u) || "").trim();
-      const t = String((l && l.t) || u);
-      lines.push(isSafeHttpUrl(u) ? ("- [" + t + "](" + u + ")") : ("- " + t));
+      const rawTitle = String((l && l.t) || u).replace(/[\r\n]+/g, " ");
+      const safeTitle = rawTitle.replace(/([\[\]])/g, "\\$1");
+      const safeUrl = u.replace(/\(/g, "%28").replace(/\)/g, "%29");
+      lines.push(isSafeHttpUrl(u) ? ("- [" + safeTitle + "](" + safeUrl + ")") : ("- " + rawTitle));
     });
   }
   return lines.join("\n");
 }
-function dl(name, text) {
+function dl(name, text, mime) {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  a.href = URL.createObjectURL(new Blob([text], { type: mime || "text/plain;charset=utf-8" }));
   a.download = name;
   a.style.display = "none";
   document.body.appendChild(a);
@@ -3606,67 +4742,99 @@ $("#btnExportNotes").addEventListener("click", () => {
   const list = hasNoteFilters() ? filteredNotes() : state.notes;
   if (!list.length) { toast("No notes to export."); return; }
   const md = "# Yufan's Study Notes\n\n" + list.map(n => formatNoteMarkdown(n, "## ")).join("\n\n---\n\n");
-  dl("yufan-study-notes.md", md);
+  dl("yufan-study-notes.md", md, "text/markdown;charset=utf-8");
   toast("Exported " + list.length + (list.length === 1 ? " note" : " notes") + " to yufan-study-notes.md");
 });
 
 /* ===== Export / Import Backup ===== */
 function exportLib() {
-  dl("yufan-study-backup.json", JSON.stringify({ version: 2, exportedAt: Date.now(), docs: state.docs, notes: state.notes, turns: slimTurns(state.turns) }, null, 2));
+  dl("yufan-study-backup.json", JSON.stringify({ version: 2, exportedAt: Date.now(), docs: state.docs, notes: state.notes, turns: slimTurns(state.turns) }, null, 2), "application/json;charset=utf-8");
   toast("Backup exported (API key excluded)");
 }
 function importLib() {
+  if (!db) { toast("Import unavailable: local database is not open."); return; }
   const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json";
   inp.onchange = async () => {
     if (!inp.files || !inp.files[0]) return;
+    if (!db) { toast("Import unavailable: local database is not open."); return; }
+    let dAdd = 0, dSkip = 0, dBad = 0, nAdd = 0, nSkip = 0, nBad = 0;
+    let changed = false;
+    let importErr = null;
     try {
       const j = JSON.parse(await inp.files[0].text());
-      if (!j || typeof j !== "object") throw new Error("Backup file must be a JSON object.");
-      let dAdd = 0, dSkip = 0, dBad = 0, nAdd = 0, nSkip = 0, nBad = 0;
+      if (!j || typeof j !== "object" || Array.isArray(j)) throw new Error("Backup file must be a JSON object.");
       for (const d of (Array.isArray(j.docs) ? j.docs : [])) {
         if (!d || typeof d !== "object" || !Array.isArray(d.chunks)) { dBad++; continue; }
         const chunks = d.chunks.filter(c => c && typeof c === "object" && typeof c.text === "string");
-        const rawSize = Number(d.size);
-        const size = (Number.isFinite(rawSize) && rawSize >= 0)
-          ? rawSize
+        if (!chunks.length) { dBad++; continue; }
+        const hasSize = (typeof d.size === "number" || (typeof d.size === "string" && d.size.trim() !== "")) &&
+          Number.isFinite(Number(d.size)) && Number(d.size) >= 0;
+        const size = hasSize
+          ? Number(d.size)
           : chunks.reduce((sum, c) => sum + c.text.length, 0);
-        const name = String(d.name || "Untitled source");
+        const name = (typeof d.name === "string" && d.name.trim()) ? d.name : "Untitled source";
         if (state.docs.some(x => x.name === name && x.size === size)) { dSkip++; continue; }
+        const docCreated = Number(d.createdAt);
         const cleanDoc = Object.assign({}, d, {
           id: "i" + Math.random().toString(36).slice(2, 10),
           name,
           size,
           chunks,
+          createdAt: (Number.isFinite(docCreated) && docCreated > 0) ? docCreated : Date.now(),
           enabled: d.enabled !== false,
-          cat: typeof d.cat === "string" ? d.cat : ""
+          cat: typeof d.cat === "string" ? d.cat : "",
+          kind: typeof d.kind === "string" ? d.kind : ""
         });
-        await dbPut("docs", cleanDoc); state.docs.push(cleanDoc); dAdd++;
+        await dbPut("docs", cleanDoc); state.docs.push(cleanDoc); dAdd++; changed = true;
       }
       for (const n of (Array.isArray(j.notes) ? j.notes : [])) {
         if (!n || typeof n !== "object" || (typeof n.body !== "string" && typeof n.title !== "string")) { nBad++; continue; }
+        const nTitle = typeof n.title === "string" ? (n.title.trim() || "Untitled note") : "Untitled note";
+        const nBody = typeof n.body === "string" ? n.body : "";
+        const nTurnKey = typeof n.turnKey === "string" ? n.turnKey : "";
         const dup = state.notes.some(x =>
-          (n.turnKey && x.turnKey && x.turnKey === n.turnKey) ||
-          (x.title === n.title && x.body === n.body)
+          (nTurnKey && x.turnKey && x.turnKey === nTurnKey) ||
+          (x.title === nTitle && x.body === nBody)
         );
         if (dup) { nSkip++; continue; }
+        const nCreated = Number(n.createdAt);
+        const nUpdated = Number(n.updatedAt);
+        const now = Date.now();
         const cleanNote = Object.assign({}, n, {
           id: "i" + Math.random().toString(36).slice(2, 10),
+          turnKey: nTurnKey,
+          title: nTitle,
+          question: typeof n.question === "string" ? n.question : "",
+          body: nBody,
+          model: typeof n.model === "string" ? n.model : "",
+          web: !!n.web,
           tags: getNoteTags(n),
-          srcs: Array.isArray(n.srcs) ? n.srcs : [],
-          links: Array.isArray(n.links) ? n.links : []
+          srcs: Array.isArray(n.srcs) ? n.srcs.filter(s => s && typeof s === "object") : [],
+          links: Array.isArray(n.links) ? n.links.filter(l => l && typeof l === "object" && typeof l.u === "string") : [],
+          createdAt: (Number.isFinite(nCreated) && nCreated > 0) ? nCreated : now,
+          updatedAt: (Number.isFinite(nUpdated) && nUpdated > 0) ? nUpdated : now
         });
-        await dbPut("notes", cleanNote); state.notes.push(cleanNote); nAdd++;
+        await dbPut("notes", cleanNote); state.notes.push(cleanNote); nAdd++; changed = true;
       }
       if (Array.isArray(j.turns) && j.turns.length && !state.turns.length) {
-        const validTurns = j.turns.filter(t => t && typeof t === "object" && typeof t.q === "string");
-        if (validTurns.length) { state.turns = slimTurns(validTurns); await saveTurns(); }
+        const validTurns = j.turns.filter(t => t && typeof t === "object" && typeof t.q === "string" && typeof t.a === "string");
+        if (validTurns.length) { state.turns = slimTurns(validTurns); await saveTurns(); changed = true; }
       }
-      await reload();
-      const notesMsg = [];
-      if (dSkip || nSkip) notesMsg.push("duplicates skipped");
-      if (dBad || nBad) notesMsg.push((dBad + nBad) + " invalid skipped");
-      toast("Imported " + dAdd + " sources, " + nAdd + " notes" + (notesMsg.length ? " (" + notesMsg.join(", ") + ")" : ""));
-    } catch (e) { toast("Import failed: " + e.message); }
+    } catch (e) {
+      importErr = e;
+    } finally {
+      if (changed) {
+        try { await reload(); } catch (re) { if (!importErr) importErr = re; }
+      }
+    }
+    if (importErr) {
+      toast("Import failed" + (changed ? " (imported " + dAdd + " sources, " + nAdd + " notes before error)" : "") + ": " + importErr.message);
+      return;
+    }
+    const notesMsg = [];
+    if (dSkip || nSkip) notesMsg.push("duplicates skipped");
+    if (dBad || nBad) notesMsg.push((dBad + nBad) + " invalid skipped");
+    toast("Imported " + dAdd + " sources, " + nAdd + " notes" + (notesMsg.length ? " (" + notesMsg.join(", ") + ")" : ""));
   };
   inp.click();
 }
@@ -3691,9 +4859,11 @@ $("#scrim").addEventListener("click", () => document.body.classList.remove("draw
 
 (() => {
   const sp = $("#splitter"); let drag = false, x0 = 0, w0 = 0;
+  const endDrag = () => { if (!drag) return; drag = false; sp.classList.remove("drag"); document.body.style.userSelect = ""; localStorage.setItem("asideW", getComputedStyle($("#sourcesCard")).width); };
   sp.addEventListener("pointerdown", e => { drag = true; x0 = e.clientX; w0 = $("#sourcesCard").getBoundingClientRect().width; sp.classList.add("drag"); document.body.style.userSelect = "none"; e.preventDefault(); });
   window.addEventListener("pointermove", e => { if (!drag) return; document.documentElement.style.setProperty("--aside-w", Math.min(540, Math.max(220, w0 + e.clientX - x0)) + "px"); });
-  window.addEventListener("pointerup", () => { if (!drag) return; drag = false; sp.classList.remove("drag"); document.body.style.userSelect = ""; localStorage.setItem("asideW", getComputedStyle($("#sourcesCard")).width); });
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
 })();
 
 /* ===== Settings Modal ===== */
@@ -3709,6 +4879,12 @@ function openSettings() {
   $("#cBase").value = cfg.base; $("#cKey").value = cfg.key; sel.value = cfg.model; $("#cModelX").value = cfg.modelX || "";
   $("#cTopk").value = cfg.topk; $("#cChunk").value = cfg.chunk; $("#cBudget").value = cfg.budget; $("#cReadcap").value = cfg.readcap;
   $("#cOnlysite").value = cfg.onlysite || ""; $("#cTemp").value = cfg.temp; $("#cStream").checked = !!cfg.stream;
+  $("#cAsrMode").value = cfg.asrMode || "auto";
+  $("#cAsrBase").value = cfg.asrBase || "";
+  $("#cAsrKey").value = cfg.asrKey || "";
+  $("#cAsrModel").value = cfg.asrModel || "";
+  $("#cAsrLang").value = cfg.asrLang || "";
+  updateAsrSummaryLabel();
   $("#testMsg").textContent = ""; $("#dlgCfg").showModal();
 }
 $("#whereBadge").addEventListener("click", openSettings);
@@ -3718,6 +4894,14 @@ $("#cfgClose").addEventListener("click", () => $("#dlgCfg").close());
 $("#btnToggleKey").addEventListener("click", () => {
   const inp = $("#cKey"), show = inp.type === "password";
   inp.type = show ? "text" : "password"; $("#btnToggleKey").textContent = show ? "Hide" : "Show";
+});
+$("#btnToggleAsrKey").addEventListener("click", () => {
+  const inp = $("#cAsrKey"), show = inp.type === "password";
+  inp.type = show ? "text" : "password"; $("#btnToggleAsrKey").textContent = show ? "Hide" : "Show";
+});
+["cBase", "cAsrMode", "cAsrBase"].forEach(id => {
+  const el = $("#" + id);
+  if (el) el.addEventListener(el.tagName === "SELECT" ? "change" : "input", updateAsrSummaryLabel);
 });
 $("#cfgSave").addEventListener("click", () => {
   const rawTopk = parseInt($("#cTopk").value, 10);
@@ -3736,14 +4920,22 @@ $("#cfgSave").addEventListener("click", () => {
     readcap: Number.isFinite(rawReadcap) ? Math.max(20000, Math.min(900000, rawReadcap)) : DEF.readcap,
     onlysite: ($("#cOnlysite").value || "").trim().replace(/^https?:\/\//i, "").replace(/\/+$/, ""),
     temp: Number.isFinite(rawTemp) ? Math.max(0, Math.min(2, rawTemp)) : DEF.temp,
-    stream: $("#cStream").checked
+    stream: $("#cStream").checked,
+    asrMode: $("#cAsrMode").value || "auto",
+    asrBase: ($("#cAsrBase").value || "").trim().replace(/\/+$/, ""),
+    asrKey: normKey($("#cAsrKey").value),
+    asrModel: ($("#cAsrModel").value || "").trim(),
+    asrLang: ($("#cAsrLang").value || "").trim()
   });
-  saveCfg(); $("#dlgCfg").close(); toast("Settings saved");
+  saveCfg(); $("#dlgCfg").close(); if ($("#dlgAudio").open && !audState.running) showCurrentAudioItem(); toast("Settings saved");
 });
 $("#btnModels").addEventListener("click", async () => {
+  const btn = $("#btnModels");
+  if (btn.disabled) return;
   const base = $("#cBase").value.trim() || DEF.base;
   const k = normKey($("#cKey").value);
   if (!k && !isLocalBase(base)) { $("#mdlMsg").textContent = "Enter API key first."; return; }
+  btn.disabled = true;
   $("#mdlMsg").textContent = "Fetching…";
   try {
     const headers = k ? { "Authorization": "Bearer " + k } : {};
@@ -3753,8 +4945,9 @@ $("#btnModels").addEventListener("click", async () => {
     if (!ids.length) { $("#mdlMsg").textContent = "No models returned."; return; }
     const sel = $("#cModel"), keep = sel.value;
     sel.innerHTML = ids.map(id => '<option value="' + esc(id) + '">' + esc(id) + '</option>').join("") + '<option value="__custom">Custom…</option>';
-    sel.value = ids.includes(keep) ? keep : ids[0]; $("#mdlMsg").textContent = "Loaded " + ids.length + " models.";
+    sel.value = (keep === "__custom" || ids.includes(keep)) ? keep : ids[0]; $("#mdlMsg").textContent = "Loaded " + ids.length + " models.";
   } catch (e) { $("#mdlMsg").textContent = e.message; }
+  finally { btn.disabled = false; }
 });
 $("#btnTest").addEventListener("click", async () => {
   const base = $("#cBase").value.trim() || DEF.base;
