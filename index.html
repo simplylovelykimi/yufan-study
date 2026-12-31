@@ -151,18 +151,35 @@ button { cursor: pointer; }
   background: var(--surface-card);
   color: var(--ink-2);
   white-space: nowrap;
-  max-width: 260px;
+  max-width: 280px;
+  min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
   transition: background 150ms ease, filter 150ms ease;
 }
 .status-pill:hover { filter: brightness(0.97); }
 .status-pill .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--ink-muted); }
+.status-pill .pill-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.status-pill .pill-sep { opacity: 0.55; flex: none; }
 .status-pill.local { background: var(--local-bg); color: var(--local-fg); border-color: #c6e7cf; }
 .status-pill.local .dot { background: var(--local-dot); }
 .status-pill.cloud { background: var(--cloud-bg); color: var(--cloud-fg); border-color: #cfe0fc; }
 .status-pill.cloud .dot { background: var(--cloud-dot); }
-.status-pill b { font-family: var(--font-mono); font-weight: 500; font-size: 11.5px; }
+.status-pill b {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11.5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 .spacer { flex: 1; }
 
@@ -864,6 +881,11 @@ body.aside-off #splitter { display: none; }
 }
 .msg-ai-body h2 { font-size: 1.18em; }
 .msg-ai-body h2:first-child, .msg-ai-body h3:first-child, .msg-ai-body h4:first-child { margin-top: 0; }
+.msg-ai-body hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 1.1em 0;
+}
 .msg-ai-body ul, .msg-ai-body ol { margin: 0.4em 0 0.8em; padding-left: 1.4em; }
 .msg-ai-body li { margin: 0.25em 0; }
 .msg-ai-body blockquote {
@@ -1585,8 +1607,10 @@ dialog::backdrop {
   .brand { flex: 0 1 auto; min-width: 0; gap: 8px; }
   .brand-logo { width: 30px; height: 30px; border-radius: 9px; }
   .brand-title { font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
-  .status-pill { flex: none; max-width: 78px; padding: 0 8px; gap: 5px; font-size: 11px; min-height: 28px; }
+  .status-pill { flex: 0 1 auto; min-width: 0; max-width: 136px; padding: 0 8px; gap: 5px; font-size: 11px; min-height: 28px; }
   .status-pill .dot { width: 7px; height: 7px; }
+  .status-pill .pill-text { gap: 4px; }
+  .status-pill b { font-size: 10.5px; }
   .spacer { display: none; }
   #btnAside { margin-left: auto; flex: none; min-height: 34px; padding: 0 9px; gap: 5px; }
   #btnAside .sources-lbl { display: none; }
@@ -1610,11 +1634,15 @@ dialog::backdrop {
     max-height: 92dvh;
   }
 }
+@media (max-width: 400px) {
+  .status-pill { max-width: 98px; padding: 0 7px; gap: 4px; }
+  .status-pill #whereTxt, .status-pill .pill-sep { display: none; }
+}
 @media (max-width: 380px) {
   .topbar { padding-left: calc(8px + var(--safe-l)); padding-right: calc(8px + var(--safe-r)); gap: 4px; }
   .brand { gap: 6px; }
   .brand-title { font-size: 14px; }
-  .status-pill { padding: 0 7px; gap: 4px; font-size: 10.5px; }
+  .status-pill { font-size: 10.5px; }
   #btnAside { padding: 0 8px; gap: 4px; }
   .mobile-overflow-wrap .btn-icon { width: 32px; min-width: 32px; height: 32px; min-height: 32px; }
 }
@@ -1636,7 +1664,9 @@ dialog::backdrop {
 
   <button type="button" class="status-pill" id="whereBadge" title="Click to configure API endpoint">
     <span class="dot"></span>
-    <span id="whereTxt">Cloud</span>
+    <span class="pill-text">
+      <span id="whereTxt">Cloud</span><span class="pill-sep" aria-hidden="true">·</span><b id="whereModel">DS-F</b>
+    </span>
   </button>
 
   <div class="spacer"></div>
@@ -2038,7 +2068,7 @@ dialog::backdrop {
       </div>
       <div class="help-item">
         <h4>Local Models (Ollama)</h4>
-        <p>To keep everything on-device, set Base URL in Settings to <code>http://127.0.0.1:11434/v1</code> and select your local model name. The top status pill will turn green (<code>Local</code>).</p>
+        <p>To keep everything on-device, set Base URL in Settings to <code>http://127.0.0.1:11434/v1</code> and select your local model name. The top status pill will turn green (<code>Local</code>) and show the active model abbreviation.</p>
       </div>
     </div>
     <div class="dlg-f"><button type="button" class="btn btn-soft" onclick="this.closest('dialog').close()">Done</button></div>
@@ -2192,7 +2222,10 @@ const DEF = {
 const cfg = Object.assign({}, DEF, (() => {
   try { return JSON.parse(localStorage.getItem("cfg") || "{}"); } catch (e) { return {}; }
 })());
-function saveCfg() { localStorage.setItem("cfg", JSON.stringify(cfg)); paintBadge(); }
+function saveCfg() {
+  try { localStorage.setItem("cfg", JSON.stringify(cfg)); } catch (e) {}
+  paintBadge();
+}
 function normKey(v) {
   let t = String(v || "").replace(/[\s"'“”‘’,，、]/g, "");
   while (/^bearer/i.test(t)) t = t.replace(/^bearer/i, "");
@@ -2200,12 +2233,78 @@ function normKey(v) {
 }
 function apiUrl(path, baseRaw) {
   const b = String(baseRaw || cfg.base || "").replace(/\/+$/, "");
-  return (/\/v\d+$/.test(b) ? b : b + "/v1") + path;
+  return (/\/(v\d+(?:beta|alpha)?(?:\/openai)?|openai\/v\d+)$/i.test(b) ? b : b + "/v1") + path;
 }
 function chatUrl(baseRaw) { return apiUrl("/chat/completions", baseRaw); }
 function modelsUrl(baseRaw) { return apiUrl("/models", baseRaw); }
 function resolveModel(m, mx) {
   return (m === "__custom" || !m) ? (String(mx || "").trim() || "deepseek-flash") : m;
+}
+function modelAbbrev(rawModel) {
+  let s = String(rawModel || "").trim();
+  if (!s) return "LLM";
+  // Strip provider prefix (e.g. openai/gpt-4o, meta-llama/llama-3.3)
+  if (s.includes("/")) s = s.split("/").pop();
+  // Strip trailing Ollama :latest tag
+  s = s.replace(/:latest$/i, "");
+  const low = s.toLowerCase();
+
+  // Exact well-known aliases
+  const exact = {
+    "deepseek-flash": "DS-F",
+    "deepseek-v4-pro": "DS-V4P",
+    "deepseek-v4-flash": "DS-V4F",
+    "deepseek-v4-flash-vision-exp": "DS-V4FV",
+    "deepseek-chat": "DS-Chat",
+    "deepseek-reasoner": "DS-Rsn",
+    "gpt-4o": "GPT-4o",
+    "gpt-4o-mini": "4o-mini",
+    "gpt-4.1": "GPT-4.1",
+    "gpt-4.1-mini": "4.1-m",
+    "gpt-4.1-nano": "4.1-n",
+    "gpt-5": "GPT-5",
+    "gpt-5-mini": "G5-m",
+    "gpt-5-nano": "G5-n",
+    "o3-mini": "o3-m",
+    "o4-mini": "o4-m"
+  };
+  if (exact[low]) return exact[low];
+
+  // DeepSeek family
+  if (low.startsWith("deepseek-")) {
+    let rest = s.slice(9).replace(/:.*$/, "").replace(/-(preview|exp|instruct|chat)$/i, "");
+    rest = rest.replace(/^v/i, "V").replace(/^r/i, "R")
+      .replace(/-flash-lite/i, "FL").replace(/-flash/i, "F")
+      .replace(/-pro/i, "P").replace(/-vision/i, "V").replace(/-distill.*/i, "");
+    return ("DS-" + rest).slice(0, 9);
+  }
+  // Gemini family
+  if (low.startsWith("gemini-")) {
+    let rest = s.slice(7).replace(/-(preview|exp|latest|\d{2}-\d{2}|\d{4,})$/gi, "");
+    rest = rest.replace(/-flash-lite/i, "FL").replace(/-flash/i, "F").replace(/-pro/i, "P").replace(/-thinking/i, "T");
+    return ("Gem-" + rest.replace(/^-+/, "")).slice(0, 9);
+  }
+  // Claude family
+  if (low.startsWith("claude-")) {
+    const clean = s.slice(7).replace(/-\d{8}$/, "").replace(/-latest$/i, "");
+    const m1 = clean.match(/^(\d+)-(\d+)-(sonnet|opus|haiku)/i);
+    if (m1) return "Cl-" + m1[1] + "." + m1[2] + m1[3][0].toUpperCase();
+    const m2 = clean.match(/^(sonnet|opus|haiku)-(\d+)(?:-(\d+))?/i);
+    if (m2) return "Cl-" + m2[1][0].toUpperCase() + m2[2] + (m2[3] ? "." + m2[3] : "");
+    return ("Cl-" + clean.replace(/sonnet/i, "S").replace(/opus/i, "O").replace(/haiku/i, "H")).slice(0, 9);
+  }
+  // Common open-weight families
+  let m;
+  if ((m = low.match(/^qwen([\d.]*)/i))) return ("Qw" + (m[1] || "")).slice(0, 8);
+  if ((m = low.match(/^llama-?([\d.]*)/i))) return ("Ll" + (m[1] || "")).slice(0, 8);
+  if ((m = low.match(/^mistral-?([a-z0-9.]*)/i))) return ("Mis-" + (m[1] ? m[1].replace(/large/i, "L").replace(/small/i, "S").replace(/medium/i, "M") : "")).replace(/-$/, "").slice(0, 8);
+  if ((m = low.match(/^gemma-?([\d.]*)/i))) return ("Gm" + (m[1] || "")).slice(0, 8);
+  if ((m = low.match(/^phi-?([\d.]*)/i))) return ("Phi-" + (m[1] || "")).replace(/-$/, "").slice(0, 8);
+  if ((m = low.match(/^gpt-?([\w.]+)/i))) return ("G-" + m[1].replace(/-mini/i, "m").replace(/-nano/i, "n").replace(/-turbo/i, "T")).slice(0, 8);
+
+  // Generic concise fallback
+  const stripped = s.replace(/:.*$/, "").replace(/-(instruct|chat|preview|exp|latest|\d{8})$/gi, "");
+  return stripped.length <= 9 ? stripped : stripped.slice(0, 8) + "…";
 }
 function isSafeHttpUrl(u) {
   return /^https?:\/\//i.test(String(u || "").trim());
@@ -2240,10 +2339,18 @@ async function fetchT(url, opts, ms) {
 }
 function paintBadge() {
   const local = isLocalBase(cfg.base);
+  const fullModel = resolveModel(cfg.model, cfg.modelX);
+  const abbr = modelAbbrev(fullModel);
+  const modeLabel = local ? "Local" : "Cloud";
   const b = $("#whereBadge");
   b.classList.toggle("local", local);
   b.classList.toggle("cloud", !local);
-  $("#whereTxt").textContent = local ? "Local" : "Cloud";
+  $("#whereTxt").textContent = modeLabel;
+  const mEl = $("#whereModel");
+  if (mEl) mEl.textContent = abbr;
+  const tip = modeLabel + " · " + fullModel + " — Click to configure API endpoint";
+  b.title = tip;
+  b.setAttribute("aria-label", tip);
 }
 
 /* ===== IndexedDB ("gui-notebook" v2 for full backup compatibility) ===== */
@@ -2289,7 +2396,7 @@ let IDX = null;
 function buildIndex() {
   const docs = state.docs.filter(d => d.enabled !== false);
   const chunks = [];
-  docs.forEach(d => d.chunks.forEach(c => chunks.push({ d, c })));
+  docs.forEach(d => (d.chunks || []).forEach(c => chunks.push({ d, c })));
   if (!chunks.length) { IDX = null; return; }
   const df = new Map(), dls = [], post = [];
   chunks.forEach(o => {
@@ -2300,9 +2407,10 @@ function buildIndex() {
     }
     tf.forEach((_, t) => df.set(t, (df.get(t) || 0) + 1));
     post.push(tf);
-    dls.push(o.c.text.length);
+    dls.push((o.c.text || "").length);
   });
-  IDX = { chunks, post, df, dl: dls, avgdl: dls.reduce((a, b) => a + b, 0) / dls.length, N: dls.length };
+  const avgdl = (dls.reduce((a, b) => a + b, 0) / dls.length) || 1;
+  IDX = { chunks, post, df, dl: dls, avgdl, N: dls.length };
 }
 function search(q, k, relax) {
   if (!IDX) buildIndex();
@@ -2345,11 +2453,11 @@ function expandHits(hits) {
   return out;
 }
 
-/* ===== Chunking (supports [Page N] and 〔第 N 页〕) ===== */
+/* ===== Chunking (supports [Page N], 〔第 N 页〕, and [MM:SS - MM:SS]) ===== */
 function chunkText(text, size, overlap) {
   size = Math.max(200, size | 0);
   overlap = Math.min(overlap | 0, Math.floor(size / 3));
-  const clean = String(text).replace(/\r\n/g, "\n").trim();
+  const clean = String(text).replace(/\r\n|\r/g, "\n").trim();
   const marks = [];
   const re = /\[Page\s+(\d+)\]|〔第\s*(\d+)\s*[页頁]〕|\[(\d{1,2}:\d{2}(?::\d{2})?\s*-\s*\d{1,2}:\d{2}(?::\d{2})?)\](?=\s*(?:\n|$))/g;
   let mk;
@@ -2417,6 +2525,7 @@ async function getPdfLib() {
   if (libState.pdf) return libState.pdf;
   await loadScript("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js");
   const lib = window.pdfjsLib;
+  if (!lib) throw new Error("PDF.js failed to initialize.");
   try {
     const resp = await fetch("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js");
     if (!resp.ok) throw new Error("Worker fetch failed: HTTP " + resp.status);
@@ -2433,6 +2542,7 @@ async function getPdfLib() {
 async function getXlsx() {
   if (libState.x) return libState.x;
   await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+  if (!window.XLSX) throw new Error("SheetJS failed to initialize.");
   libState.x = window.XLSX;
   return libState.x;
 }
@@ -2445,13 +2555,13 @@ function zipEntries(buf) {
   if (e < 0) throw new Error("Not a valid ZIP-based Office file.");
   let off = dv.getUint32(e + 16, true);
   const count = dv.getUint16(e + 10, true), out = [];
+  const td = new TextDecoder("utf-8");
   for (let k = 0; k < count; k++) {
-    if (dv.getUint32(off, true) !== 0x02014b50) break;
+    if (off + 46 > u.length || dv.getUint32(off, true) !== 0x02014b50) break;
     const method = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true);
     const nlen = dv.getUint16(off + 28, true), elen = dv.getUint16(off + 30, true), clen = dv.getUint16(off + 32, true);
     const lho = dv.getUint32(off + 42, true);
-    let name = "";
-    for (let j = 0; j < nlen; j++) name += String.fromCharCode(u[off + 46 + j]);
+    const name = td.decode(u.subarray(off + 46, off + 46 + nlen));
     out.push({ name, method, csize, lho });
     off += 46 + nlen + elen + clen;
   }
@@ -2478,7 +2588,7 @@ function xmlToText(xml) {
   t = t.replace(/<w:p\b[^>]*\/>/g, "\n").replace(/<\/w:p>/g, "\n");
   t = t.replace(/<w:br\b[^>]*\/>/g, "\n").replace(/<w:tab\b[^>]*\/>/g, "\t");
   t = t.replace(/<a:br\b[^>]*\/>/g, "\n").replace(/<a:tab\b[^>]*\/>/g, "\t");
-  t = t.replace(/<\/a:p>/g, "\n");
+  t = t.replace(/<a:p\b[^>]*\/>/g, "\n").replace(/<\/a:p>/g, "\n");
   t = t.replace(/<\/w:tc>/g, " | ");
   t = t.replace(/<[^>]+>/g, "");
   t = t.replace(/&#x([0-9a-fA-F]+);|&#(\d+);|&(lt|gt|quot|apos|amp);/g, (m, hex, dec, named) => {
@@ -2577,7 +2687,6 @@ async function fileToText(file) {
   if (ext === "pdf") {
     const lib = await getPdfLib();
     const docOpts = { data: ab };
-    if (libState.pdfNoWorker) docOpts.disableWorker = true;
     const doc = await lib.getDocument(docOpts).promise;
     const parts = [];
     for (let p = 1; p <= doc.numPages; p++) {
@@ -2703,7 +2812,7 @@ function filteredNotes() {
     if (state.noteUntagged && tags.length) return false;
     if (selKeys.length && !selKeys.every(sk => tagKeys.includes(sk))) return false;
     if (tokens.length) {
-      const srcText = (n.srcs || []).map(s => ((s.doc && s.doc.name) || "") + " " + ((s.chunk && s.chunk.page) || "")).join(" ");
+      const srcText = (Array.isArray(n.srcs) ? n.srcs : []).map(s => ((s && s.doc && s.doc.name) || "") + " " + ((s && s.chunk && s.chunk.page) || "")).join(" ");
       const hay = ((n.title || "") + " " + (n.question || "") + " " + (n.body || "") + " " + tags.join(" ") + " " + srcText).toLowerCase();
       const ok = tokens.every(tok => {
         if (tok.startsWith("#") && tok.length > 1) {
@@ -2723,18 +2832,26 @@ const CATS = (() => {
   try { return JSON.parse(localStorage.getItem("cats") || '{"list":[],"closed":{}}'); }
   catch (e) { return { list: [], closed: {} }; }
 })();
-function saveCats() { localStorage.setItem("cats", JSON.stringify(CATS)); }
+function saveCats() {
+  try { localStorage.setItem("cats", JSON.stringify(CATS)); } catch (e) {}
+}
 function allCats() {
   const set = new Set(CATS.list || []);
   state.docs.forEach(d => { if (d.cat) set.add(d.cat); });
   return Array.from(set);
 }
 function slimTurns(ts) {
-  return (ts || []).map(t => ({
-    id: t.id || "",
-    q: t.q, a: t.a, err: t.err || "", web: !!t.web, full: !!t.full, note: t.note || "", model: t.model || "",
-    links: t.links || [],
-    srcs: (t.srcs || []).map(x => ({
+  return (Array.isArray(ts) ? ts : []).filter(t => t && typeof t === "object").map(t => ({
+    id: typeof t.id === "string" ? t.id : "",
+    q: typeof t.q === "string" ? t.q : "",
+    a: typeof t.a === "string" ? t.a : "",
+    err: typeof t.err === "string" ? t.err : "",
+    web: !!t.web,
+    full: !!t.full,
+    note: typeof t.note === "string" ? t.note : "",
+    model: typeof t.model === "string" ? t.model : "",
+    links: (Array.isArray(t.links) ? t.links : []).filter(l => l && typeof l === "object" && typeof l.u === "string"),
+    srcs: (Array.isArray(t.srcs) ? t.srcs : []).filter(x => x && typeof x === "object").map(x => ({
       doc: { name: (x.doc && x.doc.name) || "" },
       chunk: { page: (x.chunk && x.chunk.page) || null, text: (x.chunk && x.chunk.text) || "" }
     }))
@@ -2748,11 +2865,11 @@ function saveTurns() {
 
 async function reload() {
   state.docs = await dbAll("docs");
-  state.notes = (await dbAll("notes")).sort((a, b) => b.createdAt - a.createdAt);
+  state.notes = (await dbAll("notes")).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   if (db) {
     try {
       const t = await req2p(tx("turns", "readonly").get("chat"));
-      state.turns = (t && t.turns) || [];
+      state.turns = (t && Array.isArray(t.turns)) ? t.turns : [];
     } catch (e) { state.turns = []; }
   }
   buildIndex();
@@ -2818,12 +2935,14 @@ function renderDocs() {
     if (!closed) {
       html += groups[c].map(d => {
         const bi = docBadgeInfo(d);
+        const chunkLen = Array.isArray(d.chunks) ? d.chunks.length : 0;
+        const sizeNum = Number(d.size) || 0;
         return '<div class="doc-item">' +
           '<input type="checkbox" class="m3-check doc-ck" data-id="' + esc(d.id) + '" ' + (d.enabled === false ? "" : "checked") + '>' +
           '<span class="doc-badge ' + bi.cls + '">' + bi.label + '</span>' +
           '<div class="doc-meta">' +
           '<div class="doc-name">' + esc(d.name) + '</div>' +
-          '<div class="doc-sub">' + (d.durationLabel ? esc(d.durationLabel) + ' · ' : '') + d.chunks.length + ' chunks · ' + d.size.toLocaleString() + ' chars' +
+          '<div class="doc-sub">' + (d.durationLabel ? esc(d.durationLabel) + ' · ' : '') + chunkLen + ' chunks · ' + sizeNum.toLocaleString() + ' chars' +
           '<button type="button" class="cat-chip" data-cat-set="' + esc(d.id) + '" title="Move to folder">' + esc(d.cat || "Uncategorized") + '</button>' +
           (d.kind === "audio" ? '<button type="button" class="cat-chip minutes-chip" data-minutes-id="' + esc(d.id) + '" title="Generate meeting minutes in Chat">Minutes</button>' : '') +
           '</div>' +
@@ -2846,8 +2965,27 @@ function renderDocs() {
   });
 }
 
+function splitTableRow(line) {
+  let inner = line.trim();
+  if (inner.startsWith("|")) inner = inner.slice(1);
+  if (inner.endsWith("|")) {
+    let bs = 0;
+    for (let k = inner.length - 2; k >= 0 && inner[k] === "\\"; k--) bs++;
+    if (bs % 2 === 0) inner = inner.slice(0, -1);
+  }
+  const cells = [];
+  let cur = "";
+  for (let i = 0; i < inner.length; i++) {
+    if (inner[i] === "\\" && inner[i + 1] === "|") { cur += "|"; i++; }
+    else if (inner[i] === "|") { cells.push(cur.trim()); cur = ""; }
+    else cur += inner[i];
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
 function renderMd(txt, srcs) {
-  let h = esc(String(txt == null ? "" : txt).replace(/\r\n/g, "\n"));
+  let h = esc(String(txt == null ? "" : txt).replace(/\r\n|\r/g, "\n"));
   const blocks = [];
   const inlineCodes = [];
   const stashBlk = html => {
@@ -2866,12 +3004,17 @@ function renderMd(txt, srcs) {
       inlineCodes.push("<code>" + c + "</code>");
       return "\uE000CODE_" + id + "\uE001";
     });
-    out = out.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s<>)]+)\)/g, (m, label, url) => {
+    out = out.replace(/\[([^\]\n]+)\]\((https?:\/\/(?:[^\s<>()]|\([^\s<>()]*\))+)\)/g, (m, label, url) => {
       if (/&quot;|&#39;/.test(url)) return m;
       return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
     });
     out = out.replace(/\*\*([^\n]+?)\*\*/g, "<strong>$1</strong>");
     return out;
+  };
+  const isTableSep = line => {
+    if (!line || !line.includes("|")) return false;
+    const cells = splitTableRow(line);
+    return cells.length > 0 && cells.every(c => /^:?-{1,}:?$/.test(c));
   };
 
   // 1. Fenced code blocks first so nothing inside gets parsed
@@ -2881,38 +3024,48 @@ function renderMd(txt, srcs) {
     return stashBlk('<pre class="md-pre"><code' + cls + ">" + code.replace(/\n$/, "") + "</code></pre>");
   });
 
-  // 2. Markdown tables (with inline bold/code/links/citations and trailing spaces allowed)
+  // 2. Markdown tables (supports escaped \|, 1+ dash separators, and consecutive tables)
   h = h.replace(
     /(?:^|\n)((?:\|[^\n]+\|[ \t]*(?:\n|$))+)/g,
     (match, block) => {
       const lines = block.trim().split("\n").map(l => l.trim());
       if (lines.length < 2) return match;
-
-      const sepCells = lines[1].slice(1, -1).split("|").map(c => c.trim());
-      if (!sepCells.length || !sepCells.every(c => /^:?-{3,}:?$/.test(c))) {
-        return match;
+      const out = [];
+      let i = 0;
+      let builtAny = false;
+      while (i < lines.length) {
+        if (i + 1 < lines.length && isTableSep(lines[i + 1])) {
+          builtAny = true;
+          const sepCells = splitTableRow(lines[i + 1]);
+          const aligns = sepCells.map(c => {
+            if (c.startsWith(":") && c.endsWith(":")) return "center";
+            if (c.endsWith(":")) return "right";
+            return "left";
+          });
+          const headers = splitTableRow(lines[i]);
+          i += 2;
+          const bodyLines = [];
+          while (i < lines.length) {
+            if (i + 1 < lines.length && isTableSep(lines[i + 1])) break;
+            bodyLines.push(lines[i]);
+            i++;
+          }
+          const thead = "<thead><tr>" + headers.map((cell, col) =>
+            '<th style="text-align:' + (aligns[col] || "left") + '">' + linkCites(formatInline(cell)) + "</th>"
+          ).join("") + "</tr></thead>";
+          const tbodyRows = bodyLines.map(line => {
+            const cells = splitTableRow(line);
+            return "<tr>" + headers.map((_, col) =>
+              '<td style="text-align:' + (aligns[col] || "left") + '">' + linkCites(formatInline(cells[col] || "")) + "</td>"
+            ).join("") + "</tr>";
+          }).join("");
+          out.push(stashBlk('<div class="table-wrap"><table>' + thead + "<tbody>" + tbodyRows + "</tbody></table></div>"));
+        } else {
+          out.push(lines[i]);
+          i++;
+        }
       }
-
-      const aligns = sepCells.map(c => {
-        if (c.startsWith(":") && c.endsWith(":")) return "center";
-        if (c.endsWith(":")) return "right";
-        return "left";
-      });
-
-      const parseRow = line => line.slice(1, -1).split("|").map(c => c.trim());
-      const headers = parseRow(lines[0]);
-      const thead = "<thead><tr>" + headers.map((cell, i) =>
-        '<th style="text-align:' + (aligns[i] || "left") + '">' + linkCites(formatInline(cell)) + "</th>"
-      ).join("") + "</tr></thead>";
-
-      const tbodyRows = lines.slice(2).map(line => {
-        const cells = parseRow(line);
-        return "<tr>" + headers.map((_, i) =>
-          '<td style="text-align:' + (aligns[i] || "left") + '">' + linkCites(formatInline(cells[i] || "")) + "</td>"
-        ).join("") + "</tr>";
-      }).join("");
-
-      return stashBlk('<div class="table-wrap"><table>' + thead + "<tbody>" + tbodyRows + "</tbody></table></div>");
+      return builtAny ? ("\n" + out.join("\n") + "\n") : match;
     }
   );
 
@@ -2925,13 +3078,16 @@ function renderMd(txt, srcs) {
     return stashBlk("<" + tag + ">" + linkCites(text) + "</" + tag + ">").trim();
   });
 
-  // 5. Blockquotes (escaped as &gt;)
+  // 5. Horizontal rules (---, ***, ___)
+  h = h.replace(/(?:^|\n)[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*(?=\n|$)/g, () => stashBlk("<hr>"));
+
+  // 6. Blockquotes (escaped as &gt;)
   h = h.replace(/(?:^|\n)((?:&gt;[ \t]?.*(?:\n|$))+)/g, m => {
     const inner = m.trim().split("\n").map(l => l.replace(/^&gt;[ \t]?/, "")).join("<br>");
     return stashBlk("<blockquote>" + linkCites(inner) + "</blockquote>");
   });
 
-  // 6. Lists (preserve trailing newline so subsequent lines stay separate)
+  // 7. Lists (preserve trailing newline so subsequent lines stay separate)
   h = h.replace(/(?:^|\n)((?:[-*]\s+.+(?:\n|$))+)/g, m => {
     const items = m.trim().split(/\n/).map(l => "<li>" + linkCites(l.replace(/^[-*]\s+/, "")) + "</li>").join("");
     return "\n" + stashBlk("<ul>" + items + "</ul>").trim() + "\n";
@@ -2941,19 +3097,19 @@ function renderMd(txt, srcs) {
     return "\n" + stashBlk("<ol>" + items + "</ol>").trim() + "\n";
   });
 
-  // 7. Clickable citations in paragraph text (outside fenced/inline code blocks)
+  // 8. Clickable citations in paragraph text (outside fenced/inline code blocks)
   h = linkCites(h);
 
-  // 8. Paragraphs and line breaks
+  // 9. Paragraphs and line breaks
   h = h.replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br>");
 
-  // 9. Restore block elements outside <p> tags
+  // 10. Restore block elements outside <p> tags
   h = h.replace(/\uE000BLK_(\d+)\uE001/g, (_, id) => "</p>" + blocks[Number(id)] + "<p>");
   h = "<p>" + h + "</p>";
   h = h.replace(/<p>(?:<br>|\s)*<\/p>/g, "");
   h = h.replace(/(?:<br>|\s)+<\/p>/g, "</p>").replace(/<p>(?:<br>|\s)+/g, "<p>");
 
-  // 10. Restore inline code spans last so citations/formatting never alter code
+  // 11. Restore inline code spans last so citations/formatting never alter code
   h = h.replace(/\uE000CODE_(\d+)\uE001/g, (_, id) => inlineCodes[Number(id)]);
 
   return h;
@@ -3009,23 +3165,23 @@ function renderChat(opts) {
     (t.err ? '<div class="banner banner-err" style="margin-top:8px;margin-bottom:0;width:100%;">' + esc(t.err) + '</div>' : '') +
     (t.a && !t.err && t.srcs && t.srcs.length
       ? '<div class="src-chips" data-chips="' + i + '">' + t.srcs.map((s, j) =>
-          '<button type="button" class="src-chip" data-src="' + j + '"><b>[' + (j + 1) + ']</b> ' + esc(s.doc.name) + (s.chunk.page ? " · " + esc(s.chunk.page) : "") + '</button>'
-        ).join("") + '</div>'
+        '<button type="button" class="src-chip" data-src="' + j + '"><b>[' + (j + 1) + ']</b> ' + esc((s.doc && s.doc.name) || "Source") + (s.chunk && s.chunk.page ? " · " + esc(s.chunk.page) : "") + '</button>'
+      ).join("") + '</div>'
       : '') +
     renderLinkChips(t.links) +
     (t.a && !t.err && !(state.busy && i === state.turns.length - 1)
       ? (() => {
-          const saved = findNoteByTurn(t);
-          const sTags = saved ? getNoteTags(saved) : [];
-          return '<div class="msg-ai-actions" data-mark-wrap="' + i + '">' +
-            '<button type="button" class="mark-note-btn' + (saved ? ' saved' : '') + '" data-mark-turn="' + i + '">' +
-            (saved ? BOOKMARK_FILLED + '<span>Saved · Edit tags</span>' : BOOKMARK_OUTLINE + '<span>Mark as note</span>') +
-            '</button>' +
-            (sTags.length
-              ? '<div class="msg-saved-tags">' + sTags.slice(0, 4).map(tg => '<span class="msg-saved-tag">#' + esc(tg) + '</span>').join("") + (sTags.length > 4 ? '<span class="msg-saved-tag">+' + (sTags.length - 4) + '</span>' : '') + '</div>'
-              : '') +
-            '</div>';
-        })()
+        const saved = findNoteByTurn(t);
+        const sTags = saved ? getNoteTags(saved) : [];
+        return '<div class="msg-ai-actions" data-mark-wrap="' + i + '">' +
+          '<button type="button" class="mark-note-btn' + (saved ? ' saved' : '') + '" data-mark-turn="' + i + '">' +
+          (saved ? BOOKMARK_FILLED + '<span>Saved · Edit tags</span>' : BOOKMARK_OUTLINE + '<span>Mark as note</span>') +
+          '</button>' +
+          (sTags.length
+            ? '<div class="msg-saved-tags">' + sTags.slice(0, 4).map(tg => '<span class="msg-saved-tag">#' + esc(tg) + '</span>').join("") + (sTags.length > 4 ? '<span class="msg-saved-tag">+' + (sTags.length - 4) + '</span>' : '') + '</div>'
+            : '') +
+          '</div>';
+      })()
       : '') +
     '</div>'
   ).join("");
@@ -3134,14 +3290,14 @@ function renderNotes() {
       '<div class="note-body msg-ai-body" data-note-body="' + esc(n.id) + '">' + renderMd(n.body || "", srcs) + '</div>' +
       (srcs.length
         ? '<div class="src-chips" data-note-chips="' + esc(n.id) + '">' + srcs.map((s, j) =>
-            '<button type="button" class="src-chip" data-src="' + j + '"><b>[' + (j + 1) + ']</b> ' + esc((s.doc && s.doc.name) || "Source") + (s.chunk && s.chunk.page ? " · " + esc(s.chunk.page) : "") + '</button>'
-          ).join("") + '</div>'
+          '<button type="button" class="src-chip" data-src="' + j + '"><b>[' + (j + 1) + ']</b> ' + esc((s.doc && s.doc.name) || "Source") + (s.chunk && s.chunk.page ? " · " + esc(s.chunk.page) : "") + '</button>'
+        ).join("") + '</div>'
         : '') +
       renderLinkChips(links) +
       (tags.length
         ? '<div class="note-tags-row">' + tags.map(tg =>
-            '<button type="button" class="note-tag-chip' + (selKeys.has(tg.toLowerCase()) ? ' active' : '') + '" data-card-tag="' + esc(tg) + '" title="Filter by #' + esc(tg) + '">#' + esc(tg) + '</button>'
-          ).join("") + '</div>'
+          '<button type="button" class="note-tag-chip' + (selKeys.has(tg.toLowerCase()) ? ' active' : '') + '" data-card-tag="' + esc(tg) + '" title="Filter by #' + esc(tg) + '">#' + esc(tg) + '</button>'
+        ).join("") + '</div>'
         : '') +
       '<div class="note-actions">' +
       '<button type="button" class="btn btn-tonal btn-sm" data-nedit="' + esc(n.id) + '">' + (tags.length ? 'Edit tags &amp; title' : '+ Add tags') + '</button>' +
@@ -3238,7 +3394,7 @@ function buildMinutesInstr(doc, opts) {
 
 function allChunks() {
   const hits = [];
-  state.docs.filter(d => d.enabled !== false).forEach(d => d.chunks.forEach(c => hits.push({ doc: d, chunk: c })));
+  state.docs.filter(d => d.enabled !== false).forEach(d => (d.chunks || []).forEach(c => hits.push({ doc: d, chunk: c })));
   return hits;
 }
 function packList(hits, budget) {
@@ -3311,7 +3467,7 @@ async function callModel(messages, onDelta, override) {
   const base = o.base !== undefined ? o.base : cfg.base;
   const key = normKey(o.key !== undefined ? o.key : cfg.key);
   const model = o.model ? o.model : resolveModel(cfg.model, cfg.modelX);
-  const temp = o.temp !== undefined ? (Number.isFinite(Number(o.temp)) ? Number(o.temp) : 0) : (Number(cfg.temp) || 0);
+  const temp = o.temp !== undefined ? (Number.isFinite(Number(o.temp)) ? Number(o.temp) : 0) : (Number.isFinite(Number(cfg.temp)) ? Number(cfg.temp) : 0);
   const stream = (o.stream !== undefined ? !!o.stream : !!cfg.stream) && !!onDelta;
   const headers = { "Content-Type": "application/json" };
   if (key) headers["Authorization"] = "Bearer " + key;
@@ -3329,10 +3485,11 @@ async function callModel(messages, onDelta, override) {
   }
   if (!r.ok) {
     let t = ""; try { t = await r.text(); } catch (e) {}
-    const hint = r.status === 401 ? " (Invalid API key)" : r.status === 402 ? " (Insufficient balance)" : r.status === 429 ? " (Rate limit exceeded)" : "";
+    const hint = r.status === 401 ? " (Invalid API key)" : r.status === 402 ? " (Insufficient balance)" : r.status === 404 ? " (Endpoint or model not found)" : r.status === 429 ? " (Rate limit exceeded)" : "";
     throw new Error("HTTP " + r.status + hint + (t ? " · " + t.slice(0, 200) : ""));
   }
-  if (!body.stream) {
+  const ct = (r.headers.get("content-type") || "").toLowerCase();
+  if (!body.stream || ct.includes("application/json")) {
     const j = await r.json();
     if (j.error) throw new Error(j.error.message || "API error.");
     const ch = j.choices && j.choices[0];
@@ -3374,13 +3531,14 @@ async function callModel(messages, onDelta, override) {
 async function callModelWeb(messages) {
   if (isLocalBase()) throw new Error("Web search requires a cloud endpoint (e.g. DeepSeek API). Turn off Web search for local models.");
   const model = resolveModel(cfg.model, cfg.modelX);
+  const temp = Number.isFinite(Number(cfg.temp)) ? Number(cfg.temp) : 0;
   const ctrl = new AbortController(); state.ctrl = ctrl;
   let r;
   try {
     r = await fetch(chatUrl(), {
       method: "POST", signal: ctrl.signal,
       headers: { "Content-Type": "application/json", "Authorization": "Bearer " + normKey(cfg.key) },
-      body: JSON.stringify({ model, messages, temperature: Number(cfg.temp) || 0, stream: false, tools: [{ type: "deepseek_web_search" }, { type: "deepseek_read_url" }] })
+      body: JSON.stringify({ model, messages, temperature: temp, stream: false, tools: [{ type: "deepseek_web_search" }, { type: "deepseek_read_url" }] })
     });
   } catch (e) {
     if (e.name === "AbortError") throw new Error("Stopped.");
@@ -3388,7 +3546,7 @@ async function callModelWeb(messages) {
   }
   if (!r.ok) {
     let t = ""; try { t = await r.text(); } catch (e) {}
-    const hint = r.status === 401 ? " (Invalid API key)" : r.status === 402 ? " (Insufficient balance)" : r.status === 429 ? " (Rate limit exceeded)" : "";
+    const hint = r.status === 401 ? " (Invalid API key)" : r.status === 402 ? " (Insufficient balance)" : r.status === 404 ? " (Endpoint or model not found)" : r.status === 429 ? " (Rate limit exceeded)" : "";
     throw new Error("HTTP " + r.status + hint + (t ? " · " + t.slice(0, 220) : ""));
   }
   const j = await r.json();
@@ -3780,7 +3938,10 @@ function sliceToMonoWav16(audioBuffer, startSample, endSample, targetRate) {
   const channels = [];
   for (let c = 0; c < nCh; c++) channels.push(audioBuffer.getChannelData(c));
 
-  const srcLen = Math.max(0, endSample - startSample);
+  const maxIdx = Math.max(0, audioBuffer.length - 1);
+  const s0 = Math.max(0, Math.min(audioBuffer.length, startSample | 0));
+  const s1 = Math.max(s0, Math.min(audioBuffer.length, endSample | 0));
+  const srcLen = s1 - s0;
   const outLen = Math.max(1, Math.round(srcLen * outRate / srcRate));
   const dataBytes = outLen * 2;
   const buf = new ArrayBuffer(44 + dataBytes);
@@ -3792,8 +3953,8 @@ function sliceToMonoWav16(audioBuffer, startSample, endSample, targetRate) {
   writeStr(8, "WAVE");
   writeStr(12, "fmt ");
   dv.setUint32(16, 16, true);
-  dv.setUint16(20, 1, true);          // PCM
-  dv.setUint16(22, 1, true);          // Mono (important: DeepSeek stereo only reads left channel)
+  dv.setUint16(20, 1, true); // PCM
+  dv.setUint16(22, 1, true); // Mono (important: DeepSeek stereo only reads left channel)
   dv.setUint32(24, outRate, true);
   dv.setUint32(28, outRate * 2, true);
   dv.setUint16(32, 2, true);
@@ -3801,12 +3962,14 @@ function sliceToMonoWav16(audioBuffer, startSample, endSample, targetRate) {
   writeStr(36, "data");
   dv.setUint32(40, dataBytes, true);
 
+  if (srcLen === 0) return new Blob([buf], { type: "audio/wav" });
+
   const ratio = srcRate / outRate;
   let outOff = 44;
   if (ratio >= 1) {
     for (let i = 0; i < outLen; i++) {
-      const a = startSample + Math.floor(i * ratio);
-      const b = Math.min(endSample, Math.max(a + 1, startSample + Math.floor((i + 1) * ratio)));
+      const a = Math.min(maxIdx, s0 + Math.floor(i * ratio));
+      const b = Math.min(s1, Math.max(a + 1, s0 + Math.floor((i + 1) * ratio)));
       let sum = 0;
       for (let j = a; j < b; j++) {
         let m = 0;
@@ -3819,9 +3982,9 @@ function sliceToMonoWav16(audioBuffer, startSample, endSample, targetRate) {
     }
   } else {
     for (let i = 0; i < outLen; i++) {
-      const pos = startSample + i * ratio;
-      const idx0 = Math.min(endSample - 1, Math.floor(pos));
-      const idx1 = Math.min(endSample - 1, idx0 + 1);
+      const pos = s0 + i * ratio;
+      const idx0 = Math.max(0, Math.min(s1 - 1, Math.floor(pos)));
+      const idx1 = Math.max(0, Math.min(s1 - 1, idx0 + 1));
       const frac = pos - idx0;
       let m0 = 0, m1 = 0;
       for (let c = 0; c < nCh; c++) { m0 += channels[c][idx0]; m1 += channels[c][idx1]; }
@@ -3849,6 +4012,7 @@ function httpAsrHint(status, mode) {
   if (status === 400) return mode === "deepseek" ? "Unsupported audio format or missing file" : "Bad request / unsupported format or parameter";
   if (status === 401) return "Invalid API key";
   if (status === 402) return "Insufficient balance";
+  if (status === 404) return "ASR endpoint not found (check Base URL / ASR Protocol)";
   if (status === 408) return "Upload timed out";
   if (status === 413) return mode === "deepseek" ? "Segment exceeds 8 MiB limit" : "File exceeds endpoint size limit (typically 25 MB)";
   if (status === 429) return "Rate limit exceeded";
@@ -3896,16 +4060,17 @@ async function transcribeSingleBlob(blob, filename, asr, promptHint, signal) {
       throw err;
     }
     const raw = await r.text();
-    let txt = "";
-    try {
-      const j = JSON.parse(raw);
-      if (j && j.error) throw new Error(j.error.message || "ASR error.");
-      txt = String((j && j.text) || "").trim();
-    } catch (e) {
-      if (e.message && e.message !== "Unexpected token" && raw.trim().startsWith("{")) throw e;
-      txt = raw.trim();
+    let j = null, parsed = false;
+    try { j = JSON.parse(raw); parsed = true; } catch (e) {}
+    if (parsed && j && typeof j === "object") {
+      if (j.error) throw new Error(j.error.message || "ASR error.");
+      return String(j.text || "").trim();
     }
-    return txt;
+    const ct = (r.headers.get("content-type") || "").toLowerCase();
+    if (raw.trim().startsWith("{") && ct.includes("json")) {
+      throw new Error("Invalid JSON returned from ASR endpoint.");
+    }
+    return raw.trim();
   }
 }
 
@@ -3946,6 +4111,10 @@ async function transcribeAudioFile(file, opts, signal, onProgress) {
   onProgress({ pct: 6, text: "Decoding " + file.name + " in browser…", sub: fmtBytes(file.size) + " · converting to 16 kHz mono WAV" });
   let decoded = await decodeAudioFile(file);
   if (signal && signal.aborted) { decoded = null; throw new Error("Stopped."); }
+  if (!decoded || !decoded.length || !(decoded.duration > 0)) {
+    decoded = null;
+    throw new Error("Audio file contains no playable audio samples.");
+  }
 
   const durSec = decoded.duration || 0;
   const durLabel = fmtTime(durSec);
@@ -3977,7 +4146,7 @@ async function transcribeAudioFile(file, opts, signal, onProgress) {
       const ch = plan[idx];
       const wav = sliceToMonoWav16(decoded, ch.s0, ch.s1, 16000);
       if (asr.mode === "deepseek" && wav.size > DS_MAX_BYTES) {
-        fatalErr = new Error("Segment " + (idx + 1) + " is " + fmtBytes(wav.size) + " (>8 MiB limit).");
+        if (!fatalErr) fatalErr = new Error("Segment " + (idx + 1) + " is " + fmtBytes(wav.size) + " (>8 MiB limit).");
         localAbort.abort();
         return;
       }
@@ -3986,7 +4155,7 @@ async function transcribeAudioFile(file, opts, signal, onProgress) {
         const txt = await transcribeSingleBlob(wav, safeBaseName + "_part" + (idx + 1) + ".wav", asr, opts.hint, localAbort.signal);
         results[idx] = txt;
       } catch (e) {
-        if (localAbort.signal.aborted && !fatalErr && (signal && signal.aborted)) return;
+        if (fatalErr || localAbort.signal.aborted || (signal && signal.aborted)) return;
         fatalErr = new Error("Segment " + (idx + 1) + "/" + total + " (" + segRange + "): " + e.message);
         localAbort.abort();
         return;
@@ -4251,10 +4420,7 @@ $("#audStart").addEventListener("click", async () => {
   if (savedDoc) {
     if (audState.queue.length) {
       showCurrentAudioItem();
-      if (opts.autoMinutes) {
-        // Keep user focused; notify them Minutes button is available per recording or auto-run last one
-        toast("Added " + savedDoc.name + " · click Minutes on it anytime, or continuing queue…");
-      }
+      toast("Added " + savedDoc.name + (opts.autoMinutes ? " (use Minutes button anytime)" : "") + " · Click Start for next file");
     } else {
       $("#dlgAudio").close();
       if (opts.autoMinutes) {
@@ -4337,10 +4503,21 @@ async function ask() {
   finally { paint.flush(); state.busy = false; state.ctrl = null; $("#btnAsk").hidden = false; $("#btnStop").hidden = true; renderChat({ scroll: "preserve" }); saveTurns(); }
 }
 
+function closeOverflowMenu() {
+  const m = $("#overflowMenu");
+  const b = $("#btnOverflow");
+  if (m) m.hidden = true;
+  if (b) b.setAttribute("aria-expanded", "false");
+}
 document.addEventListener("click", e => {
-  if (!e.target.closest(".mobile-overflow-wrap")) $("#overflowMenu").hidden = true;
+  if (!e.target.closest(".mobile-overflow-wrap")) closeOverflowMenu();
 });
-$("#btnOverflow").addEventListener("click", e => { e.stopPropagation(); const open = $("#overflowMenu").hidden; $("#overflowMenu").hidden = !open; $("#btnOverflow").setAttribute("aria-expanded", open ? "true" : "false"); });
+$("#btnOverflow").addEventListener("click", e => {
+  e.stopPropagation();
+  const open = $("#overflowMenu").hidden;
+  $("#overflowMenu").hidden = !open;
+  $("#btnOverflow").setAttribute("aria-expanded", open ? "true" : "false");
+});
 
 $("#btnAsk").addEventListener("click", ask);
 $("#btnStop").addEventListener("click", () => { if (state.ctrl) state.ctrl.abort(); });
@@ -4403,8 +4580,8 @@ $("#chatLog").addEventListener("click", e => {
   const idx = Number(host.getAttribute("data-a") ?? host.getAttribute("data-chips"));
   const turn = state.turns[idx]; if (!turn) return;
   const s = turn.srcs[Number(btn.getAttribute("data-src"))]; if (!s) return;
-  $("#rawH").textContent = s.doc.name + (s.chunk.page ? " · " + s.chunk.page : "");
-  $("#rawB").textContent = s.chunk.text; $("#dlgRaw").showModal();
+  $("#rawH").textContent = ((s.doc && s.doc.name) || "Source") + (s.chunk && s.chunk.page ? " · " + s.chunk.page : "");
+  $("#rawB").textContent = (s.chunk && s.chunk.text) || ""; $("#dlgRaw").showModal();
 });
 
 /* ===== Mark-as-Note Modal & Saved Notes Actions ===== */
@@ -4705,7 +4882,7 @@ function formatNoteMarkdown(n, headingPrefix) {
   const meta = [];
   if (n.createdAt) meta.push("Saved: " + new Date(n.createdAt).toLocaleString());
   if (tags.length) meta.push("Tags: " + tags.map(t => "#" + t).join(", "));
-  if (meta.length) lines.push("", meta.join("  |  "));
+  if (meta.length) lines.push("", meta.join(" | "));
   if (n.question) lines.push("", "> **Question:** " + String(n.question).replace(/[\r\n]+/g, " "));
   lines.push("", n.body || "");
   if (Array.isArray(n.srcs) && n.srcs.length) {
@@ -4765,7 +4942,9 @@ function importLib() {
       if (!j || typeof j !== "object" || Array.isArray(j)) throw new Error("Backup file must be a JSON object.");
       for (const d of (Array.isArray(j.docs) ? j.docs : [])) {
         if (!d || typeof d !== "object" || !Array.isArray(d.chunks)) { dBad++; continue; }
-        const chunks = d.chunks.filter(c => c && typeof c === "object" && typeof c.text === "string");
+        const chunks = d.chunks
+          .filter(c => c && typeof c === "object" && typeof c.text === "string" && c.text.trim())
+          .map((c, idx) => ({ i: idx, text: c.text, page: c.page ?? null }));
         if (!chunks.length) { dBad++; continue; }
         const hasSize = (typeof d.size === "number" || (typeof d.size === "string" && d.size.trim() !== "")) &&
           Number.isFinite(Number(d.size)) && Number(d.size) >= 0;
@@ -4776,7 +4955,7 @@ function importLib() {
         if (state.docs.some(x => x.name === name && x.size === size)) { dSkip++; continue; }
         const docCreated = Number(d.createdAt);
         const cleanDoc = Object.assign({}, d, {
-          id: "i" + Math.random().toString(36).slice(2, 10),
+          id: "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
           name,
           size,
           chunks,
@@ -4801,7 +4980,7 @@ function importLib() {
         const nUpdated = Number(n.updatedAt);
         const now = Date.now();
         const cleanNote = Object.assign({}, n, {
-          id: "i" + Math.random().toString(36).slice(2, 10),
+          id: "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
           turnKey: nTurnKey,
           title: nTitle,
           question: typeof n.question === "string" ? n.question : "",
@@ -4840,8 +5019,8 @@ function importLib() {
 }
 $("#btnExport").addEventListener("click", exportLib);
 $("#btnImport").addEventListener("click", importLib);
-$("#mExport").addEventListener("click", () => { $("#overflowMenu").hidden = true; exportLib(); });
-$("#mImport").addEventListener("click", () => { $("#overflowMenu").hidden = true; importLib(); });
+$("#mExport").addEventListener("click", () => { closeOverflowMenu(); exportLib(); });
+$("#mImport").addEventListener("click", () => { closeOverflowMenu(); importLib(); });
 
 /* ===== Drawer & Resizable Splitter ===== */
 if (localStorage.getItem("asideW")) document.documentElement.style.setProperty("--aside-w", localStorage.getItem("asideW"));
@@ -4876,16 +5055,30 @@ function openSettings() {
     o.textContent = LEGACY.includes(cfg.model) ? (cfg.model + " (Legacy)") : cfg.model;
     sel.insertBefore(o, sel.lastElementChild);
   }
-  $("#cBase").value = cfg.base; $("#cKey").value = cfg.key; sel.value = cfg.model; $("#cModelX").value = cfg.modelX || "";
-  $("#cTopk").value = cfg.topk; $("#cChunk").value = cfg.chunk; $("#cBudget").value = cfg.budget; $("#cReadcap").value = cfg.readcap;
-  $("#cOnlysite").value = cfg.onlysite || ""; $("#cTemp").value = cfg.temp; $("#cStream").checked = !!cfg.stream;
+  $("#cBase").value = cfg.base;
+  $("#cKey").value = cfg.key;
+  $("#cKey").type = "password";
+  $("#btnToggleKey").textContent = "Show";
+  sel.value = cfg.model;
+  $("#cModelX").value = cfg.modelX || "";
+  $("#cTopk").value = cfg.topk;
+  $("#cChunk").value = cfg.chunk;
+  $("#cBudget").value = cfg.budget;
+  $("#cReadcap").value = cfg.readcap;
+  $("#cOnlysite").value = cfg.onlysite || "";
+  $("#cTemp").value = cfg.temp;
+  $("#cStream").checked = !!cfg.stream;
   $("#cAsrMode").value = cfg.asrMode || "auto";
   $("#cAsrBase").value = cfg.asrBase || "";
   $("#cAsrKey").value = cfg.asrKey || "";
+  $("#cAsrKey").type = "password";
+  $("#btnToggleAsrKey").textContent = "Show";
   $("#cAsrModel").value = cfg.asrModel || "";
   $("#cAsrLang").value = cfg.asrLang || "";
   updateAsrSummaryLabel();
-  $("#testMsg").textContent = ""; $("#dlgCfg").showModal();
+  $("#mdlMsg").textContent = "";
+  $("#testMsg").textContent = "";
+  $("#dlgCfg").showModal();
 }
 $("#whereBadge").addEventListener("click", openSettings);
 $("#btnCfg").addEventListener("click", openSettings);
@@ -4941,7 +5134,8 @@ $("#btnModels").addEventListener("click", async () => {
     const headers = k ? { "Authorization": "Bearer " + k } : {};
     const r = await fetchT(modelsUrl(base), { headers }, 30000);
     if (!r.ok) { $("#mdlMsg").textContent = "HTTP " + r.status; return; }
-    const j = await r.json(); const ids = (j.data || []).map(x => x.id).filter(Boolean);
+    const j = await r.json();
+    const ids = (Array.isArray(j.data) ? j.data : []).map(x => x && x.id).filter(Boolean);
     if (!ids.length) { $("#mdlMsg").textContent = "No models returned."; return; }
     const sel = $("#cModel"), keep = sel.value;
     sel.innerHTML = ids.map(id => '<option value="' + esc(id) + '">' + esc(id) + '</option>').join("") + '<option value="__custom">Custom…</option>';
@@ -4969,7 +5163,7 @@ $("#btnTest").addEventListener("click", async () => {
   finally { btn.disabled = false; }
 });
 $("#btnHelp").addEventListener("click", () => $("#dlgHelp").showModal());
-$("#mHelp").addEventListener("click", () => { $("#overflowMenu").hidden = true; $("#dlgHelp").showModal(); });
+$("#mHelp").addEventListener("click", () => { closeOverflowMenu(); $("#dlgHelp").showModal(); });
 
 /* ===== Boot ===== */
 (async function boot() {
